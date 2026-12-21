@@ -1,0 +1,639 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضرة 12 · ASP.NET: قواعد البيانات و EF Core وتطبيق الويب</title>
+<style>
+:root{--navy:#0f4c81;--ink:#1b2027;--muted:#77808b;--line:#e2e8ee;--bg:#f7f9fb;--hint:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.9;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 70px}
+header.top{background:var(--navy);color:#fff;padding:24px 24px 20px;margin-bottom:22px}
+header.top .in{max-width:1120px;margin:0 auto}
+header.top .c{font-size:12px;color:#c7dbee;letter-spacing:.3px}
+header.top h1{margin:6px 0 2px;font-size:27px}
+header.top .m{font-size:13px;color:#cfe1f1}
+h2.sec{font-size:20px;color:var(--navy);margin:38px 0 4px;line-height:1.5}
+.sec-en{font-family:'DejaVu Sans',sans-serif;font-size:12px;color:var(--muted);direction:ltr;
+  text-align:right;margin:0 0 10px}
+.sec-rule{height:2px;background:var(--navy);margin:0 0 16px}
+.txt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.txt p{margin:0 0 12px;font-size:16.5px}
+.txt p:last-child{margin-bottom:0}
+.txt ul{margin:0 0 12px;padding-inline-start:22px;font-size:16.5px}
+.txt li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15.5px}
+th{background:var(--navy);color:#fff;padding:8px 12px;text-align:right;font-weight:700}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.ex .h{font-weight:700;color:var(--navy);font-size:16px;margin-bottom:12px}
+.ex .h .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:11px;
+  padding:1px 7px;margin-left:8px;vertical-align:2px}
+.pair{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.col{min-width:0}
+pre.code{margin:0;padding:12px 14px;background:#f6f8fa;border:1px solid #e3e8ed;
+  border-right:3px solid var(--navy);border-radius:6px;font-family:'DejaVu Sans Mono',monospace;
+  font-size:13px;line-height:1.65;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab{font-size:11.5px;color:var(--muted);margin:0 0 6px}
+img.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+pre.out{margin:0;padding:12px 14px;background:#f7f9fb;border:1px solid #dde4ea;border-radius:6px;
+  font-family:'DejaVu Sans Mono',monospace;font-size:13px;line-height:1.65;direction:ltr;
+  text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.out .in{color:var(--navy);font-weight:700}
+pre.out .err{color:#a8261d}
+pre.out .cmd{color:#8a939d}
+.steps{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.steps .st{font-size:13px;color:var(--navy);font-weight:700;margin:0 0 8px}
+.steps ol{margin:0;padding-inline-start:26px;font-size:16px;line-height:1.95}
+.steps li{margin:0 0 7px}
+.hint{background:var(--hint);border:1px solid #f0d24b;border-radius:10px;padding:12px 16px;margin:0 0 20px}
+.hint .ht{font-size:12.5px;font-weight:700;color:#7a5a00;margin:0 0 6px;letter-spacing:.2px}
+.hint ul{margin:0;padding-inline-start:20px;font-size:15.5px;line-height:1.85}
+.hint li{margin:0 0 5px}
+.exam{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.exam .k{display:inline-block;background:#eef4fa;color:var(--navy);border-radius:6px;font-size:12px;
+  padding:2px 9px;margin-bottom:8px}
+.exam .q{font-weight:700;font-size:16px;margin:0 0 10px}
+.exam .a{margin:10px 0 0;font-size:15.5px}
+.exam .a b{color:var(--navy)}
+.ansbox{background:#f2f7f3;border:1px solid #cfe3d5;border-radius:12px;padding:16px 20px;margin:10px 0 0}
+.ansbox .at{font-size:13px;font-weight:700;color:#2c6b45;margin:0 0 8px}
+.ansbox ol{margin:0;padding-inline-start:22px;font-size:15.5px}
+.prac{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 14px}
+.prac .q{font-weight:700;margin:0 0 8px}
+code.inl{font-family:'DejaVu Sans Mono',monospace;font-size:13px;background:#f1f4f7;
+  border:1px solid #dde3e9;border-radius:3px;padding:0 3px;direction:ltr;unicode-bidi:isolate;
+  white-space:nowrap}
+code.inl.wrap{white-space:normal;overflow-wrap:anywhere;text-align:left}
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:1000px){.pair{grid-template-columns:1fr;gap:12px}}
+</style></head><body>
+<header class="top"><div class="in">
+<div class="c">Advanced Applications Programming</div>
+<h1>محاضرة 12 · ASP.NET: قواعد البيانات و EF Core وتطبيق الويب</h1>
+<div class="m">الشرح من ملف المحاضرة، والأمثلة اللي فيه، وناتجها الحقيقي</div>
+</div></header><div class="wrap">
+<h2 class="sec">1. عائلتان من قواعد البيانات</h2>
+<div class="sec-en">Two families of databases</div><div class="sec-rule"></div>
+<div class="txt"><p>اختيار قاعدة البيانات قرار معماري، مش مجرد اختيار صيغة كتابة. وفيه عائلتين كبار: قواعد البيانات العلائقية (RDBMS)، وقواعد بيانات NoSQL.</p>
+<ul><li>العلائقية: البيانات بتتنظم في جداول وصفوف وأعمدة، والعلاقات بتتمثل بالمفاتيح، والاستعلام بـ SQL. أمثلة: SQL Server وPostgreSQL وMySQL وSQLite. مناسبة للبيانات التجارية المنظمة وأنظمة المعاملات.</li><li>NoSQL: عائلة واسعة من المخازن غير العلائقية، ممكن تكون مستندات أو مفتاح وقيمة أو أعمدة واسعة أو رسوم بيانية. بتركز على مرونة النموذج والتوسع الموزع. أمثلة: Cosmos DB وRedis وMongoDB وCassandra.</li></ul>
+<p>العلائقية ظهرت في السبعينات، وبتستخدم SQL كلغة معيارية للبيانات المنظمة، والصف بيمثل سجل والعمود بيمثل خاصية.</p>
+<p>المفاتيح بتعرّف السجلات وبتعبّر عن العلاقات: المفتاح الأساسي (PK) بيميز كل سجل في الجدول، والمفتاح الأجنبي (FK) بيشاور على مفتاح أساسي في جدول تاني، والاتنين بيمكّنوا الربط بين الجداول بـ JOIN.</p>
+<p>وميزتها المخطط المنظم (كل جدول ليه أعمدة وأنواع وقيود)، وسلامة البيانات بقيود زي NOT NULL وUNIQUE وFOREIGN KEY، وعمليات SQL للإنشاء والقراءة والإضافة والتعديل والحذف.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: الفرق بين PK وFK؟ الأساسي بيميز السجل في جدوله، والأجنبي بيشاور على أساسي في جدول تاني.</li><li>لو السؤال: إمتى نختار NoSQL؟ لما النموذج محتاج مرونة أو نمط توسع معين، مش لأنه أحدث.</li></ul></div>
+<h2 class="sec">2. البنية العلائقية ومقايضاتها</h2>
+<div class="sec-en">Relational structure and its trade-offs</div><div class="sec-rule"></div>
+<div class="txt"><p>الجدول بيمثل علاقة (relation)، والصف سجل، والعمود خاصية، وكل جدول ليه مخطط محدد بأعمدة وأنواع وقيود.</p>
+<p>القيود زي NOT NULL وUNIQUE وFOREIGN KEY بتساعد على دقة البيانات واتساقها.</p>
+<p>والمقايضة: المخطط المنظم بيدي سلامة ووضوح، لكنه بيحتاج تعديل مخطط لما المتطلبات تتغير، وده فرق عن مرونة نماذج NoSQL.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه فايدة القيود؟ بتمنع بيانات غلط زي قيمة فاضية في عمود مطلوب أو تكرار في عمود فريد.</li><li>لو السؤال عن المقايضة: تنظيم وسلامة مقابل مرونة أقل في تغيير الشكل.</li></ul></div>
+<h2 class="sec">3. قاعدة بيانات علائقية بسيطة</h2>
+<div class="sec-en">A simple relational database</div><div class="sec-rule"></div>
+<div class="txt"><p>مثال المحاضرة: قاعدة بيانات للعملاء والطلبات، في جدولين مرتبطين.</p>
+<table><thead><tr><th>CustomerID (PK)</th><th>CustomerName</th><th>City</th></tr></thead><tbody><tr><td>1</td><td>Sara Ahmed</td><td>Jeddah</td></tr><tr><td>2</td><td>Lina Ali</td><td>Dammam</td></tr><tr><td>3</td><td>Norah Saleh</td><td>Riyadh</td></tr></tbody></table>
+<table><thead><tr><th>OrderID (PK)</th><th>OrderDate</th><th>CustomerID (FK)</th></tr></thead><tbody><tr><td>101</td><td>2026-10-10</td><td>1</td></tr><tr><td>102</td><td>2026-10-12</td><td>2</td></tr><tr><td>103</td><td>2026-10-15</td><td>1</td></tr></tbody></table>
+<p>العلاقة واضحة من القيم: الطلب 101 و103 تابعين للعميل 1، والطلب 102 تابع للعميل 2. عمود CustomerID في جدول الطلبات هو المفتاح الأجنبي اللي بيربط كل طلب بعميله.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: مين المفتاح الأجنبي في الجدولين؟ CustomerID في جدول Orders.</li><li>لو السؤال: ليه مفيش تكرار لاسم العميل في جدول الطلبات؟ لأن الاسم محفوظ مرة واحدة في جدول العملاء والربط بالمفتاح.</li></ul></div>
+<h2 class="sec">4. الربط بين الكائنات والجداول</h2>
+<div class="sec-en">Object-relational mapping</div><div class="sec-rule"></div>
+<div class="txt"><p>الـ ORM بيوصّل كود التطبيق الكائني بالبنية العلائقية للقاعدة: كلاس C# زي <code class="inl" dir="ltr">Product { Id, Name, Price }</code> بيتقابل مع جدول Products بأعمدة ProductId وProductName وUnitPrice.</p>
+<p>من غير ORM، المبرمج بيكتب SQL وينقل القيم يدويًا بين نتائج القاعدة وكائنات التطبيق.</p>
+<p>مع ORM، بيشتغل بالكائنات والاستعلامات، والإطار بيتولى المابنج وتوليد SQL.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه وظيفة الـ ORM؟ تحويل بين الكائنات والجداول، وتوليد SQL بدل ما تكتبه بإيدك.</li><li>لو السؤال عن الفايدة: كود أقل تكرار، وتعامل بالكائنات، وتحويل تلقائي للقيم.</li></ul></div>
+<h2 class="sec">5. Entity Framework Core</h2>
+<div class="sec-en">Entity Framework Core</div><div class="sec-rule"></div>
+<div class="txt"><p>EF Core هو الإطار الحديث متعدد المنصات، ومختلف عن EF6 القديم.</p>
+<ul><li>بيدعم مزوّدين علائقيين زي SQLite وSQL Server، وبعض المخازن غير العلائقية عن طريق مزوّدين.</li><li>حزم المزوّد بتوفر وظائف خاصة بقاعدة معينة، وواجهات EF Core بتوفر نموذج برمجة واحد.</li><li>وبيترجم استعلامات LINQ وعمليات تتبع التغيير لأوامر على القاعدة.</li></ul></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: الفرق بين EF6 وEF Core؟ Core حديث ومتعدد المنصات، وEF6 قديم ومربوط بـ .NET Framework.</li><li>لو السؤال عن LINQ: هو اللغة اللي بتكتب بيها الاستعلام، وEF Core بيترجمها لـ SQL.</li></ul></div>
+<h2 class="sec">6. قاعدة أولاً أم كود أولاً</h2>
+<div class="sec-en">Database-first or code-first</div><div class="sec-rule"></div>
+<div class="txt"><p>في أسلوب قاعدة أولاً (Database-First) البداية قاعدة موجودة: تفحص المخطط والجداول والمفاتيح، وتولّد كلاسات الكيانات وDbContext مطابقة، وتستعلم وتعدّل من خلال EF Core. وده شائع عند التكامل مع قاعدة مؤسسة قائمة.</p>
+<p>وفي أسلوب كود أولاً (Code-First) البداية نموذج التطبيق: تعرّف الكلاسات والعلاقات في الكود، وتضبط النموذج بالأعراف أو السمات أو Fluent API، وبعدها تستخدم ترحيلات EF Core لإنشاء المخطط أو تطويره. وده شائع لما الفريق بيملك نموذج البيانات من الأول.</p>
+<p>مفيش أسلوب أفضل دايمًا، والاختيار بيعتمد على ملكية القاعدة والحوكمة والقيود القديمة وممارسات النشر.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شبه مضمون: الفرق بين الاتنين؟ قاعدة أولاً تبدأ من مخطط موجود، وكود أولاً تبدأ من كلاسات وتولّد المخطط.</li><li>لو السؤال: أنهي أسلوب في مشروع جديد بتملك فيه البيانات؟ كود أولاً.</li></ul></div>
+<h2 class="sec">7. Northwind و SQLite</h2>
+<div class="sec-en">Northwind and SQLite</div><div class="sec-rule"></div>
+<div class="txt"><p>Northwind قاعدة بيانات تجارية نموذجية من أوائل التسعينات، بتستخدم في تعليم قواعد البيانات، وفيها مخطط متوسط التعقيد وسجلات تجارية حقيقية.</p>
+<p>الجدولان المحوريان Categories وProducts: الأقسام فيها المعرّف والاسم والوصف والصورة، والمنتجات فيها المعرّف والاسم والسعر والكمية وخصائص تانية، وكل منتج بيحفظ معرّف قسمه.</p>
+<p>العلاقة واحد لكثير: قسم واحد ممكن يرتبط بصفر أو أكثر من المنتجات، و<code class="inl" dir="ltr">Products.CategoryId</code> بيشاور على <code class="inl" dir="ltr">Categories.CategoryId</code>.</p>
+<p>وSQLite محرك علائقي خفيف وسريع ومكتفٍ بذاته ومتعدد المنصات، متاح في الملكية العامة، وبيحفظ القاعدة في ملف محلي من غير سيرفر منفصل، ومستخدم في الموبايل والديسكتوب والأنظمة المدمجة، وبيستخدم SQL والمفاهيم العلائقية الأساسية.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: ليه SQLite مناسب للتعلم؟ خفيف وبيشتغل من ملف واحد ومن غير سيرفر، وبيستخدم SQL عادية.</li><li>لو السؤال عن نوع العلاقة بين Categories وProducts: واحد لكثير.</li></ul></div>
+<h2 class="sec">8. ما هو نموذج EF Core</h2>
+<div class="sec-en">What an EF Core model is</div><div class="sec-rule"></div>
+<div class="txt"><p>نموذج EF Core بيانات وصفية (metadata) بتوصف إزاي أنواع الكيانات بتتقابل مع مخزن البيانات: الكيانات والخصائص والمفاتيح والعلاقات والفهارس والقيود وتفاصيل المزوّد.</p>
+<p>EF Core بيستخدم النموذج عشان يترجم LINQ لعمليات قاعدة، ويتابع التغيير.</p>
+<p>والنموذج مش القاعدة نفسها، هو التمثيل اللي في التطبيق لمخطط القاعدة. وضبطه ممكن يكون مستنتج أو معلن على الكلاسات أو مركّز في الـ DbContext.</p>
+<table><thead><tr><th>مكان الإعداد</th><th>الطريقة</th><th>مناسبة لـ</th></tr></thead><tbody><tr><td>من الأسماء والأنواع والعلاقات</td><td>الأعراف (Conventions)</td><td>الأنماط المعتادة بأقل إعداد</td></tr><tr><td>سمات على الكلاسات والخصائص</td><td>Data annotations</td><td>بيانات محلية بسيطة وتحقق</td></tr><tr><td>في <code class="inl" dir="ltr">OnModelCreating</code></td><td>Fluent API</td><td>مابنج دقيق وميزات متقدمة</td></tr></tbody></table></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه اللي بيمثله النموذج؟ وصف للكيانات والعلاقات، مش القاعدة نفسها.</li><li>لو السؤال: إيه التلات طرق لضبط النموذج؟ أعراف، سمات، Fluent API.</li></ul></div>
+<h2 class="sec">9. العُرف: ما يستنتجه EF Core</h2>
+<div class="sec-en">Conventions: what EF Core infers</div><div class="sec-rule"></div>
+<div class="txt"><p>الأعراف قواعد مدمجة بيطبقها EF Core وهو بيكتشف النموذج ويبنيه، وبتقلل الإعداد المتكرر لأن الأنماط الشائعة بتتعرف لوحدها.</p>
+<table><thead><tr><th>التفسير</th><th>النمط في النموذج</th><th>مثال</th></tr></thead><tbody><tr><td>نوع كيان</td><td>كلاس عام بيكتشفه EF Core</td><td>Category</td></tr><tr><td>مفتاح أساسي</td><td>خاصية باسم Id أو اسم الكيان + Id</td><td>CategoryId</td></tr><tr><td>علاقة ومفتاح أجنبي</td><td>خاصية مرجعية مع مفتاح مطابق</td><td>Product.Category</td></tr><tr><td>واحد لكثير</td><td>خاصية مجموعة (collection)</td><td>Category.Products</td></tr><tr><td>نوع العمود</td><td>نوع خاصية CLR</td><td>int, string, decimal</td></tr><tr><td>اختياري أو مطلوب</td><td>خاصية تقبل null</td><td>string?</td></tr></tbody></table>
+<p>والأعراف نقطة بداية مش ضمان إن كل مخطط موجود هيتطابق زي ما تتوقع.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: صنفان داخلاً ومخطط واحد خارجاً</div>
+<div class="pair"><div class="col"><pre class="code">using Microsoft.EntityFrameworkCore;
+
+public class Category
+{
+    public int CategoryId { get; set; }
+    public string CategoryName { get; set; }
+    public ICollection&lt;Product&gt; Products { get; set; } = new HashSet&lt;Product&gt;();
+}
+
+public class Product
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; }
+    public decimal UnitPrice { get; set; }
+    public short UnitsInStock { get; set; }
+    public int CategoryId { get; set; }
+    public Category Category { get; set; }
+}
+
+public class NorthwindContext : DbContext
+{
+    public DbSet&lt;Category&gt; Categories =&gt; Set&lt;Category&gt;();
+    public DbSet&lt;Product&gt; Products =&gt; Set&lt;Product&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        =&gt; options.UseSqlite("Data Source=:memory:");
+}
+
+class Program
+{
+    static void Main()
+    {
+        using var db = new NorthwindContext();
+        Console.WriteLine(db.Database.GenerateCreateScript());
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">CREATE TABLE "Categories" (
+    "CategoryId" INTEGER NOT NULL CONSTRAINT "PK_Categories" PRIMARY KEY AUTOINCREMENT,
+    "CategoryName" TEXT NULL
+);
+CREATE TABLE "Products" (
+    "ProductId" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "ProductName" TEXT NULL,
+    "UnitPrice" TEXT NOT NULL,
+    "UnitsInStock" INTEGER NOT NULL,
+    "CategoryId" INTEGER NOT NULL,
+    CONSTRAINT "FK_Products_Categories_CategoryId" FOREIGN KEY ("CategoryId") REFERENCES "Categories" ("CategoryId") ON DELETE CASCADE
+);
+CREATE INDEX "IX_Products_CategoryId" ON "Products" ("CategoryId");</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">public class Category</code> و<code class="inl" dir="ltr">public class Product</code> كلاسين عامين، فEF Core بيكتشفهم كأنواع كيانات.</li><li><code class="inl" dir="ltr">CategoryId</code> و<code class="inl" dir="ltr">ProductId</code> بيمشوا على عرف «اسم الكيان + Id»، فبيتعرفوا كمفاتيح أساسية.</li><li><code class="inl" dir="ltr">public int CategoryId</code> في Product بيتعرف كمفتاح أجنبي للخاصية المرجعية <code class="inl" dir="ltr">Category</code>، والخاصية <code class="inl wrap" dir="ltr">ICollection&lt;Product&gt; Products</code> في Category بتكمل العلاقة واحد لكثير.</li><li><code class="inl" dir="ltr">NorthwindContext : DbContext</code> فيه <code class="inl" dir="ltr">DbSet&lt;Category&gt;</code> و<code class="inl" dir="ltr">DbSet&lt;Product&gt;</code>، وده اللي بيقول لـ EF Core إن الجدولين جزء من النموذج.</li><li><code class="inl wrap" dir="ltr">db.Database.GenerateCreateScript()</code> بيطبع الـ SQL اللي بيعمل الجداول من غير ما تشغّل قاعدة.</li><li>في الناتج: جدول Categories بعمودين، وجدول Products بخمسة أعمدة، ومفتاح أجنبي <code class="inl wrap" dir="ltr">FK_Products_Categories_CategoryId</code>، وفهرس على CategoryId.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إزاي EF Core يعرف المفتاح الأساسي؟ لو الاسم Id أو اسم الكيان + Id.</li><li>لو السؤال: إيه اللي بيعمل العلاقة واحد لكثير؟ خاصية المجموعة في القسم والخاصية المرجعية في المنتج مع المفتاح الأجنبي.</li></ul></div>
+<h2 class="sec">10. عندما لا تكفي الأعراف</h2>
+<div class="sec-en">When conventions are not enough</div><div class="sec-rule"></div>
+<div class="txt"><ul><li>اسم العمود في القاعدة ممكن يختلف عن اسم الخاصية في الكلاس.</li><li>العمود ممكن يكون نوع خاص بالمزوّد زي money أو ntext أو image.</li><li>الخاصية ممكن تحتاج طول أقصى صريح أو قيد إلزامي أو دقة محددة.</li><li>الجدول ممكن يكون فيه أعمدة التطبيق مش عايز يعرضها.</li><li>القاعدة الموجودة ممكن يكون فيها قيود أو فهارس مش واضحة من الكلاس.</li></ul>
+<p>في الحالات دي بنستخدم السمات أو Fluent API عشان نعبّر عن المعلومات الناقصة.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إمتى نلجأ للسمات أو Fluent API؟ لما العرف مايقدرش يعبّر عن اسم عمود مختلف أو طول أو نوع خاص.</li><li>لو السؤال: هل الأعراف كافية دايمًا؟ لأ، نقطة بداية بس.</li></ul></div>
+<h2 class="sec">11. سمات البيانات</h2>
+<div class="sec-en">Data annotations</div><div class="sec-rule"></div>
+<div class="txt"><p>سمات البيانات (data annotations) خصائص .NET بتتحط على الكلاسات أو الخصائص، وبتخلي قواعد المابنج والتحقق ظاهرة جنب الخاصية اللي بتأثر عليها.</p>
+<table><thead><tr><th>السمة</th><th>الغرض</th></tr></thead><tbody><tr><td><code class="inl" dir="ltr">[Required</code>]</td><td>الخاصية مطلوبة ومش null</td></tr><tr><td><code class="inl" dir="ltr">[StringLength(40)</code>]</td><td>أقصى طول نص</td></tr><tr><td><code class="inl" dir="ltr">[Column(TypeName = "money")</code>]</td><td>نوع العمود في القاعدة</td></tr><tr><td><code class="inl" dir="ltr">[Column("UnitPrice")</code>]</td><td>ربط الخاصية بعمود باسم مختلف</td></tr><tr><td><code class="inl" dir="ltr">[Key</code>]</td><td>تحديد المفتاح الأساسي صراحة</td></tr><tr><td><code class="inl" dir="ltr">[Range(1, 10)</code>]</td><td>تحقق من مدى القيمة</td></tr><tr><td><code class="inl" dir="ltr">[EmailAddress</code>]</td><td>تحقق أساسي من صيغة البريد</td></tr></tbody></table>
+<p>وفي حدود لازم تعرفها: <code class="inl" dir="ltr">[EmailAddress</code>] فحص بسيط ومش بيثبت إن البريد موجود، و<code class="inl" dir="ltr">[StringLength</code>] مش كل مزوّد بينفذها بنفس الطريقة (SQLite مش زي SQL Server)، والسمات مش بديل عن قيود القاعدة ولا عن تحقق السيرفر ولا عن قواعد العمل.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: أربع سمات والمخطط الذي تغيّره</div>
+<div class="pair"><div class="col"><pre class="code">using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+
+public class Product
+{
+    public int ProductId { get; set; }
+
+    [Required]
+    [StringLength(40)]
+    public string ProductName { get; set; }
+
+    [Column("UnitPrice", TypeName = "money")]
+    public decimal? Cost { get; set; }
+
+    [Column("UnitsInStock")]
+    public short? Stock { get; set; }
+}
+
+public class NorthwindContext : DbContext
+{
+    public DbSet&lt;Product&gt; Products =&gt; Set&lt;Product&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        =&gt; options.UseSqlite("Data Source=:memory:");
+}
+
+class Program
+{
+    static void Main()
+    {
+        using var db = new NorthwindContext();
+        Console.WriteLine(db.Database.GenerateCreateScript());
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">CREATE TABLE "Products" (
+    "ProductId" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "ProductName" TEXT NOT NULL,
+    "UnitPrice" money NULL,
+    "UnitsInStock" INTEGER NULL
+);</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">[Required</code>] على <code class="inl" dir="ltr">ProductName</code> خلّى العمود <code class="inl" dir="ltr">NOT NULL</code> في المخطط.</li><li><code class="inl" dir="ltr">[StringLength(40)</code>] بتحدد أقصى طول منطقي، لكن SQLite مش بتفرضه في المخطط بنفس طريقة SQL Server.</li><li><code class="inl wrap" dir="ltr">[Column("UnitPrice", TypeName = "money")</code>] على الخاصية <code class="inl" dir="ltr">Cost</code> غيّرت اسم العمود لـ UnitPrice ونوعه لـ money.</li><li><code class="inl" dir="ltr">[Column("UnitsInStock")</code>] على الخاصية <code class="inl" dir="ltr">Stock</code> غيّرت الاسم بس، والنوع فضل INTEGER.</li><li>النتيجة في الناتج: جدول Products فيه ProductName TEXT NOT NULL، وUnitPrice money NULL، وUnitsInStock INTEGER NULL.</li><li>لاحظ إن الخاصية اسمها Cost لكن العمود اسمه UnitPrice، وده اللي بيخلي الكود يفضل مفهوم والقاعدة تفضل بالشكل المطلوب.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: سمة تغيّر اسم العمود؟ <code class="inl" dir="ltr">[Column("UnitPrice")</code>]. وسمة تجعل العمود إلزامي؟ <code class="inl" dir="ltr">[Required</code>].</li><li>لو السؤال: هل <code class="inl" dir="ltr">[EmailAddress</code>] بتثبت وجود البريد؟ لأ، فحص صيغة بس.</li></ul></div>
+<h2 class="sec">12. واجهة Fluent API</h2>
+<div class="sec-en">The Fluent API</div><div class="sec-rule"></div>
+<div class="txt"><p>Fluent API بتضبط النموذج عن طريق استدعاءات على <code class="inl" dir="ltr">ModelBuilder</code>، وبتتحط عادة في <code class="inl" dir="ltr">OnModelCreating</code> في الـ DbContext.</p>
+<p>ممكن تحل محل السمات أو تكمّلها لما نحتاج إعداد إضافي، وبتخلي كلاسات الكيانات بعيدة عن تفاصيل التخزين، وبتدعم ميزات مابنج أكتر من السمات.</p>
+<table><thead><tr><th>Fluent API</th><th>السمة المكافئة</th><th>المطلوب</th></tr></thead><tbody><tr><td><code class="inl" dir="ltr">IsRequired()</code></td><td><code class="inl" dir="ltr">[Required</code>]</td><td>العمود مش null</td></tr><tr><td><code class="inl" dir="ltr">HasMaxLength(40)</code></td><td><code class="inl" dir="ltr">[StringLength(40)</code>]</td><td>أقصى طول 40</td></tr><tr><td><code class="inl" dir="ltr">HasColumnType("money")</code></td><td><code class="inl" dir="ltr">[Column(TypeName = "money")</code>]</td><td>نوع العمود money</td></tr><tr><td><code class="inl" dir="ltr">HasColumnName("UnitPrice")</code></td><td><code class="inl" dir="ltr">[Column("UnitPrice")</code>]</td><td>اسم العمود في القاعدة</td></tr></tbody></table></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: المخطط نفسه، مضبوطاً في الكود</div>
+<div class="pair"><div class="col"><pre class="code">using Microsoft.EntityFrameworkCore;
+
+public class Product
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; }
+    public decimal? Cost { get; set; }
+    public short? Stock { get; set; }
+}
+
+public class NorthwindContext : DbContext
+{
+    public DbSet&lt;Product&gt; Products =&gt; Set&lt;Product&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        =&gt; options.UseSqlite("Data Source=:memory:");
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity&lt;Product&gt;()
+            .Property(p =&gt; p.ProductName)
+            .IsRequired()
+            .HasMaxLength(40);
+
+        modelBuilder.Entity&lt;Product&gt;()
+            .Property(p =&gt; p.Cost)
+            .HasColumnName("UnitPrice")
+            .HasColumnType("money");
+
+        modelBuilder.Entity&lt;Product&gt;()
+            .Property(p =&gt; p.Stock)
+            .HasColumnName("UnitsInStock");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        using var db = new NorthwindContext();
+        Console.WriteLine(db.Database.GenerateCreateScript());
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">CREATE TABLE "Products" (
+    "ProductId" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "ProductName" TEXT NOT NULL,
+    "UnitPrice" money NULL,
+    "UnitsInStock" INTEGER NULL
+);</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">protected override void OnModelCreating(ModelBuilder modelBuilder)</code> هي نقطة ضبط النموذج في الـ DbContext.</li><li><code class="inl wrap" dir="ltr">modelBuilder.Entity&lt;Product&gt;().Property(p =&gt; p.ProductName).IsRequired().HasMaxLength(40);</code> بيعمل نفس شغل <code class="inl" dir="ltr">[Required</code>] و<code class="inl" dir="ltr">[StringLength(40)</code>].</li><li><code class="inl wrap" dir="ltr">.Property(p =&gt; p.Cost).HasColumnName("UnitPrice").HasColumnType("money")</code> بيعمل شغل سمة Column بالاسم والنوع.</li><li><code class="inl wrap" dir="ltr">.Property(p =&gt; p.Stock).HasColumnName("UnitsInStock")</code> بيغيّر اسم العمود بس.</li><li>والنتيجة إن المخطط اللي بيطلع في الناتج هو نفسه اللي طلع في مثال السمات، بنفس الأعمدة والقيود.</li><li>الفايدة: كلاس <code class="inl" dir="ltr">Product</code> فضل نضيف من أي بيانات خاصة بالتخزين، وكل الإعداد متجمع في مكان واحد.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: فين بيتكتب Fluent API؟ في <code class="inl" dir="ltr">OnModelCreating</code> جوه الـ DbContext.</li><li>لو السؤال: إيه مكافئ <code class="inl" dir="ltr">[StringLength(40)</code>] في Fluent API؟ <code class="inl" dir="ltr">HasMaxLength(40)</code>، ومكافئ <code class="inl" dir="ltr">[Column</code>] هو <code class="inl" dir="ltr">HasColumnName</code> و<code class="inl" dir="ltr">HasColumnType</code>.</li></ul></div>
+<h2 class="sec">13. تهيئة البيانات بـ HasData</h2>
+<div class="sec-en">Data seeding with HasData</div><div class="sec-rule"></div>
+<div class="txt"><p>تهيئة البيانات بتوفر بيانات ابتدائية محددة مسبقًا كجزء من نموذج EF Core، و<code class="inl" dir="ltr">HasData</code> بتعلن البيانات اللي لازم تكون موجودة لنوع كيان معين.</p>
+<p>EF Core بيقارن البيانات المعلنة بلقطة النموذج (snapshot) وبيقرر عمليات إضافة أو تعديل أو حذف، والبيانات بتتطبق عن طريق الترحيلات أو وقت استخدام <code class="inl" dir="ltr">Database.EnsureCreated</code>.</p>
+<p>استخدم أرقام مفاتيح ثابتة عشان EF Core يعرفها عبر الترحيلات، ووفّر الخصائص المطلوبة ومفاتيح العلاقات. ومتستخدمهاش لبيانات بتتولد وقت التشغيل زي الوقت الحالي أو بيانات مستخدم معين.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: صفوف تهيئة، ثم قراءتها</div>
+<div class="pair"><div class="col"><pre class="code">using Microsoft.EntityFrameworkCore;
+
+public class Product
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; }
+    public decimal UnitPrice { get; set; }
+}
+
+public class NorthwindContext : DbContext
+{
+    public DbSet&lt;Product&gt; Products =&gt; Set&lt;Product&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        =&gt; options.UseSqlite("Data Source=:memory:");
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity&lt;Product&gt;().HasData(
+            new Product { ProductId = 1, ProductName = "Chai", UnitPrice = 8.99M },
+            new Product { ProductId = 2, ProductName = "Chang", UnitPrice = 9.50M },
+            new Product { ProductId = 3, ProductName = "Aniseed Syrup", UnitPrice = 10.00M });
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        using var db = new NorthwindContext();
+        db.Database.OpenConnection();
+        db.Database.EnsureCreated();
+
+        Console.WriteLine($"Rows in Products after EnsureCreated: {db.Products.Count()}");
+        foreach (var p in db.Products.OrderBy(p =&gt; p.ProductId))
+            Console.WriteLine($"{p.ProductId}   {p.ProductName,-15} {p.UnitPrice}");
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Rows in Products after EnsureCreated: 3
+1   Chai            8.99
+2   Chang           9.5
+3   Aniseed Syrup   10.0</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">modelBuilder.Entity&lt;Product&gt;().HasData(...)</code> بيعلن تلات صفوف: Chai بـ 8.99، وChang بـ 9.50، وAniseed Syrup بـ 10.00.</li><li>كل صف ليه <code class="inl" dir="ltr">ProductId</code> ثابت، وده مطلوب عشان EF Core يعرف الصف عبر الترحيلات.</li><li><code class="inl wrap" dir="ltr">db.Database.OpenConnection();</code> بيفتح اتصال بقاعدة في الذاكرة، و<code class="inl" dir="ltr">EnsureCreated()</code> بينشئ المخطط وبيطبق البيانات المعلنة.</li><li><code class="inl" dir="ltr">db.Products.Count()</code> بيطبع 3، يعني الصفوف التلاتة اتحطت.</li><li><code class="inl wrap" dir="ltr">foreach (var p in db.Products.OrderBy(p =&gt; p.ProductId))</code> بيلف على الصفوف بالترتيب ويطبع المعرّف والاسم والسعر.</li><li>الناتج: 1 Chai 8.99، و2 Chang 9.5، و3 Aniseed Syrup 10.0، وده يوضح إن السعر decimal بيتطبع 9.5 مش 9.50.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه فايدة HasData؟ بيانات ابتدائية جزء من النموذج، بتتطبق مع الترحيلات أو EnsureCreated.</li><li>لو السؤال: ليه المفاتيح ثابتة؟ عشان EF Core يطابق الصفوف بين الترحيلات.</li></ul></div>
+<h2 class="sec">14. الاستعلام بـ LINQ</h2>
+<div class="sec-en">Querying with LINQ</div><div class="sec-rule"></div>
+<div class="txt"><p>LINQ هي طريقة كتابة الاستعلام في C# على الكائنات، وEF Core بيترجمها لـ SQL على القاعدة.</p>
+<p>المثال بيستخدم <code class="inl" dir="ltr">Where</code> للفلترة و<code class="inl" dir="ltr">OrderBy</code> للترتيب و<code class="inl" dir="ltr">Select</code> لاختيار الأعمدة، و<code class="inl" dir="ltr">ToQueryString()</code> بيوريك الـ SQL اللي EF Core بيبعته فعلًا.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: استعلام LINQ واحد، والـ SQL الذي صار إليه، والصفوف</div>
+<div class="pair"><div class="col"><pre class="code">using Microsoft.EntityFrameworkCore;
+
+public class Category
+{
+    public int CategoryId { get; set; }
+    public string CategoryName { get; set; }
+    public ICollection&lt;Product&gt; Products { get; set; } = new HashSet&lt;Product&gt;();
+}
+
+public class Product
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; }
+    public decimal UnitPrice { get; set; }
+    public short UnitsInStock { get; set; }
+    public int CategoryId { get; set; }
+    public Category Category { get; set; }
+}
+
+public class NorthwindContext : DbContext
+{
+    public DbSet&lt;Category&gt; Categories =&gt; Set&lt;Category&gt;();
+    public DbSet&lt;Product&gt; Products =&gt; Set&lt;Product&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        =&gt; options.UseSqlite("Data Source=:memory:");
+}
+
+class Program
+{
+    static void Main()
+    {
+        using var db = new NorthwindContext();
+        db.Database.OpenConnection();
+        db.Database.EnsureCreated();
+
+        var beverages = new Category { CategoryName = "Beverages" };
+        db.Categories.Add(beverages);
+        db.Products.AddRange(
+            new Product { ProductName = "Chai", UnitPrice = 18.00m, UnitsInStock = 39, Category = beverages },
+            new Product { ProductName = "Chang", UnitPrice = 19.00m, UnitsInStock = 17, Category = beverages },
+            new Product { ProductName = "Aniseed Syrup", UnitPrice = 10.00m, UnitsInStock = 13, Category = beverages });
+        db.SaveChanges();
+
+        var query = db.Products
+            .Where(p =&gt; p.UnitPrice &gt; 12)
+            .OrderBy(p =&gt; p.ProductName)
+            .Select(p =&gt; new { p.ProductName, p.UnitPrice, Category = p.Category.CategoryName });
+
+        Console.WriteLine("--- SQL that EF Core sends ---");
+        Console.WriteLine(query.ToQueryString());
+        Console.WriteLine("--- Rows returned ---");
+        foreach (var p in query)
+            Console.WriteLine($"{p.ProductName,-15}{p.UnitPrice,8}   {p.Category}");
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">--- SQL that EF Core sends ---
+SELECT "p"."ProductName", "p"."UnitPrice", "c"."CategoryName" AS "Category"
+FROM "Products" AS "p"
+INNER JOIN "Categories" AS "c" ON "p"."CategoryId" = "c"."CategoryId"
+WHERE ef_compare("p"."UnitPrice", '12.0') &gt; 0
+ORDER BY "p"."ProductName"
+--- Rows returned ---
+Chai               18.0   Beverages
+Chang              19.0   Beverages</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">db.Categories.Add(beverages);</code> و<code class="inl" dir="ltr">db.Products.AddRange(...)</code> بيضيفوا قسم وثلاث منتجات مرتبطة بيه.</li><li><code class="inl" dir="ltr">db.SaveChanges();</code> بيثبت التغييرات في القاعدة، ولازم تتنادى قبل الاستعلام.</li><li><code class="inl wrap" dir="ltr">db.Products.Where(p =&gt; p.UnitPrice &gt; 12).OrderBy(p =&gt; p.ProductName).Select(...)</code> استعلام LINQ: فلترة بالسعر، وترتيب بالاسم، واختيار اسم المنتج والسعر واسم القسم.</li><li><code class="inl" dir="ltr">query.ToQueryString()</code> بيطبع الـ SQL: SELECT مع INNER JOIN بين Products وCategories وWHERE على السعر وORDER BY على الاسم.</li><li><code class="inl" dir="ltr">foreach (var p in query)</code> بينفذ الاستعلام فعلًا ويطبع الصفوف: Chai بـ 18.0 وChang بـ 19.0، والاتنين من Beverages.</li><li>Aniseed Syrup مش في الناتج لأن سعره 10، والشرط بياخد أكبر من 12.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إيه اللي بيترجم LINQ لـ SQL؟ EF Core، و<code class="inl" dir="ltr">ToQueryString</code> بيوريك الناتج.</li><li>لو السؤال: ليه منتج مش ظاهر في الناتج؟ لأنه مش محقق الشرط <code class="inl" dir="ltr">UnitPrice &gt; 12</code>.</li></ul></div>
+<h2 class="sec">15. ASP.NET Core</h2>
+<div class="sec-en">ASP.NET Core</div><div class="sec-rule"></div>
+<div class="txt"><p>ASP.NET Core اتعمل في 2016 كإعادة تصميم كبيرة لـ ASP.NET، وبيوفر أساس متعدد المنصات لبناء تجارب ويب وخدمات HTTP.</p>
+<ul><li>بيشتغل على .NET الحديث وعلى Windows وmacOS وLinux.</li><li>بيستخدم حزم معيارية بدل الاعتماد على <code class="inl" dir="ltr">System.Web.dll</code> الكبيرة.</li><li>مفتوح المصدر، وفيه قوالب مشاريع لنماذج التطبيقات المدعومة.</li></ul>
+<p>وKestrel هو سيرفر الويب متعدد المنصات من مايكروسوفت لـ ASP.NET Core، واستضافة IIS لسه مدعومة، لكن Kestrel هو الاختيار الافتراضي في حالات كتير.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه ميزة ASP.NET Core؟ متعدد المنصات، مفتوح المصدر، وحزم معيارية بدل System.Web.dll.</li><li>لو السؤال: إيه Kestrel؟ سيرفر الويب متعدد المنصات الافتراضي.</li></ul></div>
+<h2 class="sec">16. المتصفح والخادم</h2>
+<div class="sec-en">The browser and the server</div><div class="sec-rule"></div>
+<div class="txt"><p>الموقع بيتكون من صفحات ممكن تكون ملفات ثابتة أو بتتولد ديناميكيًا. والمتصفح بيستخدم العناوين (URLs) وبيبعت طلبات HTTP.</p>
+<ul><li><code class="inl" dir="ltr">GET</code> عادة بيجيب صفحة أو مورد.</li><li><code class="inl" dir="ltr">POST</code> و<code class="inl" dir="ltr">PUT</code> و<code class="inl" dir="ltr">DELETE</code> عادة بيستخدموا لإرسال أو تعديل أو حذف بيانات على السيرفر.</li></ul>
+<p>في مواقع كتير المتصفح هو طبقة العرض، ومعظم المعالجة بتحصل على السيرفر: الطلب بيوصل، السيرفر بيعمل التوجيه وينفذ المنطق ويقرا البيانات، وبيرجع HTML، وفي حالة POST بيتحقق من البيانات ويعالجها.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: الفرق بين GET وPOST؟ GET بيجيب مورد، وPOST بيبعت بيانات للسيرفر.</li><li>لو السؤال: مين اللي بيعمل المعالجة في الموقع التقليدي؟ السيرفر، والمتصفح للعرض.</li></ul></div>
+<h2 class="sec">17. Razor Pages أم MVC أم Blazor</h2>
+<div class="sec-en">Razor Pages, MVC or Blazor</div><div class="sec-rule"></div>
+<div class="txt"><p>في ASP.NET Core تلات خيارات للواجهة: Razor Pages نموذج موجه للصفحات وبيولد HTML على السيرفر بملفات <code class="inl" dir="ltr">.cshtml</code> وتوجيه <code class="inl" dir="ltr">@page</code>؛ وMVC بيفصل التطبيق لموديل وفيو وكونترولر ومناسب للمواقع المعقدة القائمة على الكونترولر؛ وBlazor إطار مكونات بيبني واجهات تفاعلية بـ C# و.NET بملفات <code class="inl" dir="ltr">.razor</code>.</p>
+<p>التلاتة بيشتركوا في نفس البنية التحتية، والاختيار بيعتمد على تعقيد التطبيق واحتياجات التفاعل ومهارات الفريق والصيانة على المدى الطويل.</p>
+<p>في MVC: الموديل بيمثل البيانات، والفيو بيعرضها، والكونترولر بيعالج الطلبات وينسق المنطق ويختار الاستجابة.</p>
+<p>وBlazor ممكن يشتغل على العميل بـ WebAssembly أو على السيرفر وبيحدّث الواجهة عبر اتصال، و.NET 8 قدم نموذج موحّد بيسمح للمكونات تشتغل على السيرفر أو العميل.</p>
+<p>Razor Pages وMVC تقنيات ناضجة ومدعومة ومش قديمة، ومتغيّرش تطبيق مستقر لمجرد إن فيه نموذج أحدث.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إيه الفرق بين التلاتة؟ Razor Pages صفحات، MVC فصل موديل/فيو/كونترولر، Blazor مكونات بـ C#.</li><li>لو السؤال: امتى Blazor WebAssembly؟ لما الكود يشتغل في المتصفح، وBlazor Server لما المكونات تشتغل على السيرفر.</li></ul></div>
+<h2 class="sec">18. صفحة Razor تعمل، طلباً بطلب</h2>
+<div class="sec-en">A working Razor Page, request by request</div><div class="sec-rule"></div>
+<div class="txt"><p>المحاضرة بتفتح تطبيق كامل شغال وبتقراه ملف ملف: Program.cs اللي فيه الإعداد والتوجيه، وIndex.cshtml قالب الصفحة، والطلب وترويسات الاستجابة، وIndex.cshtml.cs اللي بيجيب البيانات، والصفحة بعد POST ناجح، والصفحة نفسها عند فشل التحقق.</p>
+<p>الفكرة إن الصفحة مش ملف واحد، هي دورة كاملة: طلب من المتصفح، وتوجيه، وتنفيذ كود الصفحة، وقراءة بيانات من القاعدة، ورد HTML.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>Program.cs: التطبيق كله في ٣٠ سطراً</div>
+<div class="pair"><div class="col"><pre class="code">using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRazorPages();
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning);
+builder.Services.AddDbContext&lt;NorthwindContext&gt;(options =&gt;
+    options.UseSqlite("Data Source=northwind.db"));
+
+var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService&lt;NorthwindContext&gt;();
+    db.Database.EnsureCreated();
+    if (!db.Products.Any())
+    {
+        db.Products.AddRange(
+            new Product { ProductName = "Chai", UnitPrice = 18.00m },
+            new Product { ProductName = "Chang", UnitPrice = 19.00m },
+            new Product { ProductName = "Aniseed Syrup", UnitPrice = 10.00m });
+        db.SaveChanges();
+    }
+}
+
+app.MapGet("/api/products", (NorthwindContext db) =&gt;
+    db.Products.OrderBy(p =&gt; p.ProductId)
+      .Select(p =&gt; new { p.ProductId, p.ProductName, p.UnitPrice })
+      .ToList());
+
+app.MapRazorPages();
+app.Run();</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5199
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.</pre></div></div>
+</div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>Index.cshtml: قالب الصفحة</div>
+<pre class="code">@page
+@model IndexModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Northwind products";
+}
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;@ViewData["Title"]&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Northwind products&lt;/h1&gt;
+
+    &lt;form method="post"&gt;
+        &lt;label for="NewProduct"&gt;New product&lt;/label&gt;
+        &lt;input id="NewProduct" name="NewProduct" value="" /&gt;
+        &lt;button type="submit"&gt;Add&lt;/button&gt;
+        &lt;span style="color:#a8261d"&gt;@Html.ValidationMessage("NewProduct")&lt;/span&gt;
+    &lt;/form&gt;
+
+    &lt;table border="1" cellpadding="6"&gt;
+        &lt;tr&gt;&lt;th&gt;Id&lt;/th&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;
+        @foreach (var p in Model.Products)
+        {
+            &lt;tr&gt;
+                &lt;td&gt;@p.ProductId&lt;/td&gt;
+                &lt;td&gt;@p.ProductName&lt;/td&gt;
+                &lt;td&gt;@p.UnitPrice.ToString("0.00")&lt;/td&gt;
+            &lt;/tr&gt;
+        }
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>الطلب وترويسات الاستجابة</div>
+<div class="pair"><div class="col"><pre class="code">GET / HTTP/1.1
+Host: 127.0.0.1:5199
+User-Agent: python-urllib/3.11
+Accept-Encoding: identity
+Connection: close</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Date: Sat, 19 Dec 2026 14:52:42 GMT
+Server: Kestrel
+Cache-Control: no-cache, no-store
+Set-Cookie: .AspNetCore.Antiforgery.NFb8CeXx8r4=CfDJ8PopN6sTdyRGnPTd2iiDyD1J1rLwNBZvcBxNqkhUD0mYn634SuPkLCcRg5iyAzBk2DPS6mFm_RfhTOOAYONxUobft4dCRHhbxNwklfiNJEuUdkNuOCsEBN22UWOMZ7966ONKloHeD54mRFpHOS5qD2Q; path=/; samesite=strict; httponly</pre></div></div>
+</div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>Index.cshtml.cs: من أين تأتي الصفحة ببياناتها</div>
+<div class="pair"><div class="col"><pre class="code">using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+
+public class IndexModel : PageModel
+{
+    private readonly NorthwindContext _db;
+
+    public IndexModel(NorthwindContext db) =&gt; _db = db;
+
+    public List&lt;Product&gt; Products { get; private set; } = new();
+
+    [BindProperty]
+    public string NewProduct { get; set; }
+
+    public void OnGet()
+    {
+        Products = _db.Products.OrderBy(p =&gt; p.ProductId).ToList();
+    }
+
+    public IActionResult OnPost()
+    {
+        if (string.IsNullOrWhiteSpace(NewProduct))
+        {
+            ModelState.AddModelError("NewProduct", "Product name is required.");
+            OnGet();
+            return Page();
+        }
+
+        _db.Products.Add(new Product { ProductName = NewProduct, UnitPrice = 0m });
+        _db.SaveChanges();
+
+        OnGet();
+        return Page();
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 54
+
+NewProduct=Mozzarella+di+Giovanni&amp;__RequestVerificationToken=...
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1420</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">Program.cs</code> بيجهز الخدمات: <code class="inl" dir="ltr">AddRazorPages</code> و<code class="inl" dir="ltr">AddDbContext</code> لقاعدة SQLite، و<code class="inl" dir="ltr">app.MapGet</code> لنقطة نهاية JSON، و<code class="inl" dir="ltr">app.MapRazorPages</code> للصفحات، و<code class="inl" dir="ltr">app.Run</code> بيشغل السيرفر، والناتج بيقول إنه بيسمع على http://127.0.0.1:5199.</li><li><code class="inl" dir="ltr">Index.cshtml</code> هو القالب: <code class="inl" dir="ltr">@page</code> بتخليه صفحة موجهة، و<code class="inl" dir="ltr">@model IndexModel</code> بتربطه بالموديل، والجدول بيلف على <code class="inl" dir="ltr">Model.Products</code>، والفورم بيبعت POST لنفس الصفحة.</li><li>الطلب <code class="inl" dir="ltr">GET /</code> بيروح للسيرفر، والاستجابة <code class="inl" dir="ltr">HTTP/1.1 200 OK</code> و<code class="inl" dir="ltr">Content-Type: text/html</code> و<code class="inl" dir="ltr">Server: Kestrel</code>، ومعه كوكي الحماية من الطلبات المزيفة.</li><li><code class="inl" dir="ltr">Index.cshtml.cs</code> هو الموديل: <code class="inl" dir="ltr">OnGet</code> بيقرا المنتجات من القاعدة، و<code class="inl" dir="ltr">OnPost</code> بيتحقق من <code class="inl" dir="ltr">NewProduct</code>، ولو فاضي بيضيف خطأ في <code class="inl" dir="ltr">ModelState</code> ويرجع نفس الصفحة.</li><li>لما POST ينجح، <code class="inl" dir="ltr">OnPost</code> بيضيف المنتج ويحفظ، وبيرجع نفس الصفحة بالجدول الجديد اللي فيه المنتج الجديد.</li><li>ولما التحقق يفشل، بيضيف رسالة الخطأ في <code class="inl" dir="ltr">ModelState</code> ويرجع <code class="inl" dir="ltr">Page()</code>، فالرسالة تظهر جنب الحقل والقيمة اللي كتبها المستخدم تفضل زي ما هي.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إيه وظيفة OnGet وOnPost؟ الأول بيجهز بيانات العرض للطلب GET، والتاني بيعالج إرسال الفورم.</li><li>لو السؤال: إزاي الصفحة تعرف تعرض رسالة خطأ؟ عن طريق <code class="inl" dir="ltr">ModelState.AddModelError</code> والتحقق في القالب.</li></ul></div>
+<h2 class="sec">19. البيانات نفسها كخدمة JSON</h2>
+<div class="sec-en">The same data as a JSON service</div><div class="sec-rule"></div>
+<div class="txt"><p>نفس التطبيق ممكن يقدم البيانات كـ JSON بدل HTML، عن طريق نقطة نهاية واحدة زي <code class="inl wrap" dir="ltr">app.MapGet("/api/products", ...)</code>.</p>
+<p>الفرق في نوع المحتوى: الصفحة بترجع <code class="inl" dir="ltr">text/html</code>، والخدمة بترجع <code class="inl" dir="ltr">application/json</code>، والعميل بياخد البيانات ويصمم عرضها بنفسه.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: نقطة نهاية واحدة، وJSON الذي أعادته</div>
+<div class="pair"><div class="col"><pre class="code">app.MapGet("/api/products", (NorthwindContext db) =&gt;
+    db.Products.OrderBy(p =&gt; p.ProductId)
+      .Select(p =&gt; new { p.ProductId, p.ProductName, p.UnitPrice })
+      .ToList());</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+[{"productId":1,"productName":"Chai","unitPrice":18.0},{"productId":2,"productName":"Chang","uni
+tPrice":19.0},{"productId":3,"productName":"Aniseed Syrup","unitPrice":10.0},{"productId":4,"pro
+ductName":"Mozzarella di Giovanni","unitPrice":0.0}]</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">app.MapGet("/api/products", (NorthwindContext db) =&gt; ...)</code> بيعرّف مسار GET بيرجع بيانات.</li><li><code class="inl wrap" dir="ltr">db.Products.OrderBy(p =&gt; p.ProductId)</code> بيجيب المنتجات مرتبة بالمعرّف.</li><li><code class="inl wrap" dir="ltr">Select(p =&gt; new { p.ProductId, p.ProductName, p.UnitPrice })</code> بيختار تلات حقول بس، فالرد ميكونش فيه بيانات مش محتاجها.</li><li>الاستجابة <code class="inl" dir="ltr">HTTP/1.1 200 OK</code> و<code class="inl wrap" dir="ltr">Content-Type: application/json</code>، والمحتوى مصفوفة كائنات.</li><li>كل كائن فيه productId وproductName وunitPrice، والقيم جاية من القاعدة.</li><li>نفس البيانات اللي الصفحة بتعرضها بالـ HTML بتوصل هنا كـ JSON، وده اللي بيستخدمه أي تطبيق تاني أو واجهة منفصلة.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إزاي نفس البيانات تتقدم كـ JSON؟ بنقطة نهاية بترجع كائنات، ونوع المحتوى application/json.</li><li>لو السؤال: ليه نستخدم Select؟ عشان نبعت الحقول المطلوبة بس.</li></ul></div>
+<h2 class="sec">20. أنواع الملفات والتوجيهات</h2>
+<div class="sec-en">File types and directives</div><div class="sec-rule"></div>
+<div class="txt"><ul><li>مكونات Blazor بامتداد <code class="inl" dir="ltr">.razor</code>.</li><li>صفحات Razor وفيو MVC والتخطيطات بامتداد <code class="inl" dir="ltr">.cshtml</code>.</li><li>بعض الأسماء ليها معنى خاص في الإطار زي <code class="inl" dir="ltr">_Imports.razor</code> و<code class="inl" dir="ltr">_ViewStart.cshtml</code> و<code class="inl" dir="ltr">_ViewImports.cshtml</code>.</li><li>التوجيهات زي <code class="inl" dir="ltr">@page</code> بتتكتب في أول الملف.</li></ul>
+<p>الامتداد أو التوجيه الغلط بيغيّر سلوك التوجيه أو الاستيراد أو العرض عن المتوقع. والمكون العادي اسمه زي Customer.razor، والمكون الموجّه بيبقى فيه <code class="inl" dir="ltr">@page "/customers"</code>.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: امتداد مكونات Blazor؟ <code class="inl" dir="ltr">.razor</code>. وصفحات Razor؟ <code class="inl" dir="ltr">.cshtml</code>.</li><li>لو السؤال: إيه اللي بيخلي الملف موجه؟ توجيه <code class="inl" dir="ltr">@page</code> في أوله.</li></ul></div>
+<h2 class="sec">شكل الامتحان</h2><div class="sec-en">Exam shapes</div><div class="sec-rule"></div>
+<div class="txt"><p>التمارين دي على نفس نمط اللي في أوراق الكويز: توقّع الناتج، واكتشف الغلط، واقرا الكود.</p></div>
+<div class="exam">
+<div class="k">توقّع الناتج</div><div class="q">إيه المخطط اللي EF Core هيعمله للكلاس ده؟</div>
+<pre class="code">public class Product
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; }
+    public decimal UnitPrice { get; set; }
+}</pre>
+<div class="a"><b>الإجابة:</b> جدول Products بعمود ProductId مفتاح أساسي (بسبب عرف اسم الكيان + Id)، وProductName نص، وUnitPrice. ولأن الخاصيتين مش قابلين null من غير تهيئة، EF Core بيعتبرهم مطلوبين.</div></div>
+<div class="exam">
+<div class="k">اكتشف الغلط</div><div class="q">المطور عايز العمود اسمه UnitPrice في القاعدة والخاصية اسمها Cost. الكود ده مش بيعمل كده. ليه؟</div>
+<pre class="code">public decimal? Cost { get; set; }</pre>
+<div class="a"><b>الإجابة:</b> من غير سمة أو إعداد، EF Core هيسمي العمود Cost زي الخاصية. لازم <code class="inl" dir="ltr">[Column("UnitPrice")</code>] أو <code class="inl" dir="ltr">HasColumnName("UnitPrice")</code> في Fluent API.</div></div>
+<div class="exam">
+<div class="k">قراءة كود</div><div class="q">إيه الفرق بين OnGet وOnPost في صفحة Razor؟</div>
+<pre class="code">public void OnGet() { ... }
+public IActionResult OnPost() { ... }</pre>
+<div class="a"><b>الإجابة:</b> <code class="inl" dir="ltr">OnGet</code> بيتنفذ مع طلب GET وبيجهز بيانات العرض. و<code class="inl" dir="ltr">OnPost</code> بيتنفذ مع إرسال الفورم، وبيتحقق من المدخلات، وبيرجع <code class="inl" dir="ltr">Page()</code> لو فيه خطأ أو بعد ما يحفظ التغيير.</div></div>
+<h2 class="sec">تمارين للطلبة</h2><div class="sec-en">Practice</div><div class="sec-rule"></div>
+<div class="prac"><div class="q">1. اكتب كلاسين Category وProduct بعلاقة واحد لكثير، وإيه اللي EF Core هيستنتجه من الأسماء؟</div>
+</div>
+<div class="prac"><div class="q">2. إيه اللي بيطبع الاستعلام ده لو فيه منتجين سعرهم 18 و10؟</div>
+<pre class="code">var q = db.Products.Where(p =&gt; p.UnitPrice &gt; 12);
+Console.WriteLine(q.Count());</pre>
+</div>
+<div class="prac"><div class="q">3. اعمل صفحة Razor بتعرض قائمة منتجات، وفورم لإضافة منتج جديد، وإيه اللي بيحصل لو الاسم فاضي؟</div>
+</div>
+<div class="prac"><div class="q">4. إيه نوع المحتوى اللي بيرجع من نقطة نهاية JSON، وإيه الفرق بينها وبين صفحة Razor؟</div>
+</div>
+<div class="ansbox"><div class="at">الإجابات</div><ol><li><code class="inl wrap" dir="ltr">public class Category { public int CategoryId { get; set; } public string CategoryName { get; set; } public ICollection&lt;Product&gt; Products { get; set; } = new HashSet&lt;Product&gt;(); }</code> و<code class="inl wrap" dir="ltr">public class Product { public int ProductId { get; set; } public string ProductName { get; set; } public int CategoryId { get; set; } public Category Category { get; set; } }</code>. EF Core هيستنتج المفتاحين من الأسماء، والمفتاح الأجنبي من <code class="inl" dir="ltr">CategoryId</code> مع الخاصية المرجعية، والعلاقة واحد لكثير من خاصية المجموعة.</li><li>بيطبع 1، لأن منتج واحد بس سعره أكبر من 12، والتاني 10 مش محقق الشرط.</li><li>صفحة <code class="inl" dir="ltr">Index.cshtml</code> فيها <code class="inl" dir="ltr">@page</code> و<code class="inl" dir="ltr">@model IndexModel</code> وجدول بيلف على <code class="inl" dir="ltr">Model.Products</code>، وفورم بيبعت POST. والموديل فيه <code class="inl" dir="ltr">OnGet</code> بيجيب البيانات، و<code class="inl" dir="ltr">OnPost</code> بيتحقق: لو الاسم فاضي بيضيف خطأ في <code class="inl" dir="ltr">ModelState</code> وبيرجع <code class="inl" dir="ltr">Page()</code> والرسالة تظهر جنب الحقل.</li><li>بيرجع <code class="inl" dir="ltr">application/json</code>، وصفحة Razor بترجع <code class="inl" dir="ltr">text/html</code>. الأولى بيانات للعميل يعرضها بنفسه، والتانية HTML جاهز للعرض.</li></ol></div>
+<footer>كل مثال هنا من ملف المحاضرة نفسه، والناتج تحته ناتج تشغيله الحقيقي.</footer>
+</div></body></html>
