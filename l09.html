@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضرة 9 · C#: الجزء الأول</title>
+<style>
+:root{--navy:#0f4c81;--ink:#1b2027;--muted:#77808b;--line:#e2e8ee;--bg:#f7f9fb;--hint:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.9;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 70px}
+header.top{background:var(--navy);color:#fff;padding:24px 24px 20px;margin-bottom:22px}
+header.top .in{max-width:1120px;margin:0 auto}
+header.top .c{font-size:12px;color:#c7dbee;letter-spacing:.3px}
+header.top h1{margin:6px 0 2px;font-size:27px}
+header.top .m{font-size:13px;color:#cfe1f1}
+h2.sec{font-size:20px;color:var(--navy);margin:38px 0 4px;line-height:1.5}
+.sec-en{font-family:'DejaVu Sans',sans-serif;font-size:12px;color:var(--muted);direction:ltr;
+  text-align:right;margin:0 0 10px}
+.sec-rule{height:2px;background:var(--navy);margin:0 0 16px}
+.txt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.txt p{margin:0 0 12px;font-size:16.5px}
+.txt p:last-child{margin-bottom:0}
+.txt ul{margin:0 0 12px;padding-inline-start:22px;font-size:16.5px}
+.txt li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15.5px}
+th{background:var(--navy);color:#fff;padding:8px 12px;text-align:right;font-weight:700}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.ex .h{font-weight:700;color:var(--navy);font-size:16px;margin-bottom:12px}
+.ex .h .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:11px;
+  padding:1px 7px;margin-left:8px;vertical-align:2px}
+.pair{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.col{min-width:0}
+pre.code{margin:0;padding:12px 14px;background:#f6f8fa;border:1px solid #e3e8ed;
+  border-right:3px solid var(--navy);border-radius:6px;font-family:'DejaVu Sans Mono',monospace;
+  font-size:13px;line-height:1.65;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab{font-size:11.5px;color:var(--muted);margin:0 0 6px}
+img.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+pre.out{margin:0;padding:12px 14px;background:#f7f9fb;border:1px solid #dde4ea;border-radius:6px;
+  font-family:'DejaVu Sans Mono',monospace;font-size:13px;line-height:1.65;direction:ltr;
+  text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.out .in{color:var(--navy);font-weight:700}
+pre.out .err{color:#a8261d}
+pre.out .cmd{color:#8a939d}
+.steps{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.steps .st{font-size:13px;color:var(--navy);font-weight:700;margin:0 0 8px}
+.steps ol{margin:0;padding-inline-start:26px;font-size:16px;line-height:1.95}
+.steps li{margin:0 0 7px}
+.hint{background:var(--hint);border:1px solid #f0d24b;border-radius:10px;padding:12px 16px;margin:0 0 20px}
+.hint .ht{font-size:12.5px;font-weight:700;color:#7a5a00;margin:0 0 6px;letter-spacing:.2px}
+.hint ul{margin:0;padding-inline-start:20px;font-size:15.5px;line-height:1.85}
+.hint li{margin:0 0 5px}
+.exam{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.exam .k{display:inline-block;background:#eef4fa;color:var(--navy);border-radius:6px;font-size:12px;
+  padding:2px 9px;margin-bottom:8px}
+.exam .q{font-weight:700;font-size:16px;margin:0 0 10px}
+.exam .a{margin:10px 0 0;font-size:15.5px}
+.exam .a b{color:var(--navy)}
+.ansbox{background:#f2f7f3;border:1px solid #cfe3d5;border-radius:12px;padding:16px 20px;margin:10px 0 0}
+.ansbox .at{font-size:13px;font-weight:700;color:#2c6b45;margin:0 0 8px}
+.ansbox ol{margin:0;padding-inline-start:22px;font-size:15.5px}
+.prac{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 14px}
+.prac .q{font-weight:700;margin:0 0 8px}
+code.inl{font-family:'DejaVu Sans Mono',monospace;font-size:13px;background:#f1f4f7;
+  border:1px solid #dde3e9;border-radius:3px;padding:0 3px;direction:ltr;unicode-bidi:isolate;
+  white-space:nowrap}
+code.inl.wrap{white-space:normal;overflow-wrap:anywhere;text-align:left}
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:1000px){.pair{grid-template-columns:1fr;gap:12px}}
+</style></head><body>
+<header class="top"><div class="in">
+<div class="c">Advanced Applications Programming</div>
+<h1>محاضرة 9 · C#: الجزء الأول</h1>
+<div class="m">الشرح من ملف المحاضرة، والأمثلة اللي فيه، وناتجها الحقيقي</div>
+</div></header><div class="wrap">
+<h2 class="sec">1. ما هي لغة C#</h2>
+<div class="sec-en">What C# is</div><div class="sec-rule"></div>
+<div class="txt"><p>C# (بتتقرا سي شارب) لغة برمجة حديثة، كائنية التوجه (object-oriented)، وآمنة من ناحية الأنواع (type-safe)، من تصميم مايكروسوفت، وبتستخدم أساسًا مع منصة .NET.</p>
+<ul><li>تطبيقات كونسول (Console applications)</li><li>تطبيقات ديسكتوب (Desktop applications)</li><li>تطبيقات ويب (Web applications)</li><li>تطبيقات موبايل (Mobile applications)</li><li>خدمات سحابة (Cloud services)</li><li>ألعاب (Games)</li></ul>
+<p>ليه نتعلمها؟ حسب الكتاب، C# هي اللغة اللي هتستخدمها كل يوم وانت بتطوّر تطبيقات .NET: تعرّف متغيرات، تخزّن بيانات، تعرّف كلاسات، تكتب دوال، وتحل مسائل برمجية.</p>
+<p>فكر في C# كأنها القواعد والمفردات اللي بتكلّم بيها الكمبيوتر.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: أصغر برنامج C# كامل</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+Console.WriteLine("Hello, C#");</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+Hello, C#‎
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li>السطر <code class="inl" dir="ltr">using System;</code> بيجيب نطاق System، وهو اللي جواه الكلاس <code class="inl" dir="ltr">Console</code> اللي بنكتب بيه على الشاشة.</li><li>السطر الفاضي مش عبارة ولا بيتنفذ، مجرد تنظيم للملف، والمترجم بيتجاهله.</li><li>السطر <code class="inl wrap" dir="ltr">Console.WriteLine("Hello, C#");</code> عبارة (statement) بتنفذ فعل: اكتب النص، وبعدين انزل سطر جديد.</li><li>النص بين علامتي تنصيص مزدوجة <code class="inl" dir="ltr">"Hello, C#"</code> نوعه string، وعلامات التنصيص نفسها مش بتتطبع، هي بس بتقول للمترجم ده نص.</li><li>لما تشغّل بـ <code class="inl" dir="ltr">dotnet run</code>، المترجم بيترجم الملف الأول، ولو مفيش أخطاء بينفذه، فبيطلع <code class="inl" dir="ltr">Hello, C#</code> في سطر لوحده.</li><li>الفاصلة المنقوطة <code class="inl" dir="ltr">;</code> في آخر السطر هي اللي بتقول للمترجم إن العبارة خلصت هنا، ومن غيرها الترجمة بتفشل.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: «إيه خصائص C#؟» الإجابة: حديثة، object-oriented، type-safe، من مايكروسوفت، وبتشتغل مع .NET.</li><li>لو السؤال: «إيه أنواع التطبيقات اللي تتبني بـ C#؟» اذكر: كونسول، ديسكتوب، ويب، موبايل، خدمات سحابة، وألعاب.</li></ul></div>
+<h2 class="sec">2. القواعد: العبارات والتعبيرات والتعليقات والكتل</h2>
+<div class="sec-en">Grammar: statements, expressions, comments, blocks</div><div class="sec-rule"></div>
+<div class="txt"><p>لغات البرمجة عندها قواعد (grammar أو syntax) زي اللغات اللي بنتكلمها. قواعد C# بتحدد إزاي العناصر تتركب مع بعض عشان تكوّن كود صحيح: العبارات، التعبيرات، المعاملات وأولوياتها، الكلمات المحجوزة، والكتل اللي بين <code class="inl" dir="ltr">{ }</code>.</p>
+<p>لما تمشي على القواعد، المترجم يقدر يقرا البرنامج (parse) ويفهمه.</p>
+<p>العبارة (statement) بتنفذ فعل، زي <code class="inl" dir="ltr">Console.WriteLine("Hello");</code>، وكل عبارة عادة بتخلص بفاصلة منقوطة.</p>
+<p>التعبير (expression) بينتج قيمة، زي <code class="inl" dir="ltr">subtotal + salesTax</code>، وممكن يكون فيه متغيرات ومعاملات وقيم ثابتة واستدعاءات دوال، وممكن يظهر جوه عبارة.</p>
+<ul><li>تعليق سطر واحد: <code class="inl" dir="ltr">// Calculate total price</code></li><li>تعليق متعدد السطور: <code class="inl" dir="ltr">/* */</code></li><li>التعليق بيحسّن القراية، بس مش بديل عن كود مكتوب صح.</li><li>الأفضل تشرح «ليه» مش «إيه»: <code class="inl" dir="ltr">// Move to the next customer</code> أحسن من <code class="inl" dir="ltr">// Increment x</code>.</li><li>الكود الكويس بيحتاج تعليقات أقل، لأنه بيشرح نفسه.</li></ul>
+<p>الكتل <code class="inl" dir="ltr">{ }</code> بتجمّع عبارات مرتبطة، وهي اللي بتعرّف الدوال والكلاسات واللوبات و<code class="inl" dir="ltr">if</code> والنطاقات. والمناطق <code class="inl" dir="ltr">#region</code> و<code class="inl" dir="ltr">#endregion</code> بتقسّم الملفات الكبيرة، وتستخدمها بحرص وللتنظيم بس.</p>
+<p>المسافات الزايدة مش بتفرق للمترجم، بس بتفرق لبني آدم: <code class="inl" dir="ltr">int sum = 1 + 2;</code> أسهل في القراية من <code class="inl" dir="ltr">int sum=1+2;</code>.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: عبارة صح، والتانية مش عبارة</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+int subtotal = 100;
+int salesTax = 15;
+
+// A statement performs an action:
+Console.WriteLine(subtotal + salesTax);
+
+// An expression on its own is not a statement:
+subtotal + salesTax;</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet build</span>
+<span class="err">Program.cs(10,1): error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement</span></pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li>السطرين <code class="inl" dir="ltr">int subtotal = 100;</code> و<code class="inl" dir="ltr">int salesTax = 15;</code> تعريف متغيرين بقيمتين، وده مسموح لأنه إسناد.</li><li>السطر <code class="inl wrap" dir="ltr">Console.WriteLine(subtotal + salesTax);</code> عبارة، لأنها استدعاء دالة (call)، فالمترجم بيسمح بيها.</li><li>السطر <code class="inl" dir="ltr">subtotal + salesTax;</code> تعبير لوحده: بيحسب قيمة 115 وبعدين يرميها، ومفيش أي أثر، فمش عبارة.</li><li>المترجم وقف عند السطر 10 وطلّع <code class="inl wrap" dir="ltr">error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement</code>.</li><li>يعني: التعبير لوحده مسموح كعبارة بس لو كان إسناد أو استدعاء أو زيادة/نقصان أو await أو إنشاء كائن بـ <code class="inl" dir="ltr">new</code>.</li><li>الفرق العملي: التعبير بينتج قيمة، والعبارة بتنفذ فعل. عشان تطبع التعبير، حطه جوه <code class="inl" dir="ltr">Console.WriteLine</code> أو اسنده لمتغير.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شبه مضمون: «إيه الفرق بين statement و expression؟» العبارة بتنفذ فعل، والتعبير بينتج قيمة.</li><li>لو السؤال عرض سطر زي <code class="inl" dir="ltr">a + b;</code> لوحده، الإجابة: مش هيترجم، لأن التعبير لوحده مش عبارة.</li></ul></div>
+<h2 class="sec">3. المفردات والنطاقات</h2>
+<div class="sec-en">Vocabulary and namespaces</div><div class="sec-rule"></div>
+<div class="txt"><p>مفردات C# خمس حاجات: كلمات محجوزة (keywords) زي <code class="inl" dir="ltr">if</code> و<code class="inl" dir="ltr">for</code> و<code class="inl" dir="ltr">while</code> و<code class="inl" dir="ltr">return</code> و<code class="inl" dir="ltr">class</code> و<code class="inl" dir="ltr">namespace</code>؛ أسماء بيكتبها المبرمج (identifiers) زي <code class="inl" dir="ltr">age</code> و<code class="inl" dir="ltr">total</code> و<code class="inl" dir="ltr">studentName</code>؛ معاملات زي <code class="inl" dir="ltr">+</code> و<code class="inl" dir="ltr">-</code> و<code class="inl" dir="ltr">==</code> و<code class="inl" dir="ltr">&amp;&amp;</code> و<code class="inl" dir="ltr">=</code>؛ رموز زي <code class="inl" dir="ltr">{ }</code> و<code class="inl" dir="ltr">;</code> و<code class="inl" dir="ltr">( )</code>؛ وأنواع زي <code class="inl" dir="ltr">int</code> و<code class="inl" dir="ltr">bool</code> و<code class="inl" dir="ltr">string</code> و<code class="inl" dir="ltr">double</code>.</p>
+<p>المفردات هي طوب البناء، والقواعد هي اللي بتقول إزاي تتركب عشان تبقى كود صحيح.</p>
+<p>الكلمات المحجوزة معانيها ثابتة عند اللغة، ومينفعش تستخدمها كأسماء متغيرات. الأسماء انت اللي بتختارها، فلازم تكون معبّرة وتمشي على قواعد التسمية.</p>
+<p>النطاق (namespace) بينظّم الكلاسات المرتبطة. <code class="inl" dir="ltr">using System;</code> بتجيب نطاق System، ومن غيرها لازم تكتب الاسم الكامل <code class="inl" dir="ltr">System.Console.WriteLine()</code>.</p>
+<p>وممكن تعرّف نطاقك انت كمان، زي <code class="inl" dir="ltr">namespace MyUniversity</code> اللي جواه <code class="inl" dir="ltr">class Student</code>، وتستخدمه بعد كده بـ <code class="inl" dir="ltr">using MyUniversity;</code>.</p>
+<p>النطاقات زي الفولدرات على الكمبيوتر: بتنظّم الكلاسات، وتمنع تعارض الأسماء، وبتخلي المشروع الكبير أسهل في الصيانة. وامشي على اصطلاحات مايكروسوفت: أسماء معبّرة، إزاحة ثابتة، مسافات حول المعاملات، وأسلوب أقواس موحّد.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: حرف كبير واحد في المكان الخطأ</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+console.WriteLine("Hello");
+Console.WriteLine("Hello again");</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet build</span>
+<span class="err">Program.cs(3,1): error CS0103: The name 'console' does not exist in the current context</span></pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li>السطر <code class="inl" dir="ltr">using System;</code> جاب نطاق System، وفيه الكلاس اللي اسمه <code class="inl" dir="ltr">Console</code> بحرف C كبير.</li><li>السطر التالت مكتوب فيه <code class="inl" dir="ltr">console</code> بحرف صغير، وC# حساسة لحالة الحرف (case-sensitive)، فـ <code class="inl" dir="ltr">console</code> مش <code class="inl" dir="ltr">Console</code> خالص.</li><li>المترجم بيدوّر على اسم <code class="inl" dir="ltr">console</code> في النطاقات المتاحة، مش لاقيه، فوقف عند السطر ده.</li><li>رسالة الخطأ <code class="inl wrap" dir="ltr">error CS0103: The name 'console' does not exist in the current context</code> معناها: الاسم ده مش موجود في السياق الحالي، والجزء <code class="inl" dir="ltr">(3,1)</code> يعني السطر 3 والعمود 1.</li><li>السطر اللي بعده <code class="inl wrap" dir="ltr">Console.WriteLine("Hello again");</code> سليم، بس مش هيتنفذ، لأن الترجمة وقفت قبل التشغيل.</li><li>التصليح حرف واحد: <code class="inl" dir="ltr">Console</code> بحرف كبير، والبرنامج يشتغل زي ما هو من غير أي تعديل تاني.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال متكرر: «الكود ده ليه مش بيترجم؟» لو الاسم فيه حرف كبير أو صغير غلط، الإجابة: C# حساسة لحالة الأحرف.</li><li>سؤال النطاقات: «إيه فايدة namespace؟» تنظيم الكلاسات ومنع تعارض الأسماء، و<code class="inl" dir="ltr">using</code> بيختصر الاسم الكامل.</li></ul></div>
+<h2 class="sec">4. المتغيرات</h2>
+<div class="sec-en">Variables</div><div class="sec-rule"></div>
+<div class="txt"><p>المتغير مكان في الذاكرة ليه اسم. بيخزّن بيانات مؤقتة، وله نوع واسم وقيمة، زي <code class="inl" dir="ltr">int age = 20;</code> و<code class="inl" dir="ltr">string name = "Ahmed";</code>. والتطبيقات بتستقبل بيانات وتعالجها وتطلّع ناتج، والقيم اللي في المتغيرات مش بتتحفظ لوحدها بعد ما البرنامج يقف.</p>
+<p>التعريف (declaration) بيحدد النوع والاسم، والتهيئة (initialization) بتدي أول قيمة: <code class="inl" dir="ltr">int age = 20;</code> و<code class="inl wrap" dir="ltr">double heightInMetres = 1.68;</code> و<code class="inl" dir="ltr">string firstName = "Sara";</code> و<code class="inl" dir="ltr">bool isRegistered = true;</code>.</p>
+<table><thead><tr><th>النوع</th><th>مثاله</th><th>استخدامه</th></tr></thead><tbody><tr><td><code class="inl" dir="ltr">int</code></td><td><code class="inl" dir="ltr">int age = 20;</code></td><td>أرقام صحيحة</td></tr><tr><td><code class="inl" dir="ltr">double</code></td><td><code class="inl" dir="ltr">double weight = 62.5;</code></td><td>أرقام بكسر عشري</td></tr><tr><td><code class="inl" dir="ltr">decimal</code></td><td><code class="inl" dir="ltr">decimal price = 19.99M;</code></td><td>قيم عشرية زي الأسعار</td></tr><tr><td><code class="inl" dir="ltr">char</code></td><td><code class="inl" dir="ltr">char grade = 'A';</code></td><td>حرف واحد</td></tr><tr><td><code class="inl" dir="ltr">string</code></td><td><code class="inl" dir="ltr">string name = "Sara";</code></td><td>نص</td></tr><tr><td><code class="inl" dir="ltr">bool</code></td><td><code class="inl" dir="ltr">bool passed = true;</code></td><td>صح أو خطأ</td></tr></tbody></table>
+<p>المعامل <code class="inl" dir="ltr">=</code> بيحط قيمة في المتغير. التعبير اللي على اليمين بيتحسب الأول، وبعدين ناتجه بيتحط في المتغير اللي على الشمال: <code class="inl" dir="ltr">int score = 10;</code> بعدها <code class="inl" dir="ltr">score = 15;</code> بعدها <code class="inl" dir="ltr">score = score + 5;</code> فيبقى 20.</p>
+<p>القيمة الثابتة (literal) هي القيمة المكتوبة في الكود على طول، زي <code class="inl" dir="ltr">12</code> و<code class="inl" dir="ltr">23.5</code> و<code class="inl" dir="ltr">'A'</code> و<code class="inl" dir="ltr">"Jeddah"</code> و<code class="inl" dir="ltr">false</code>؛ والمتغير هو المكان اللي بيحفظها.</p>
+<ul><li>الاسم يبدأ بحرف أو شرطة سفلية <code class="inl" dir="ltr">_</code>، ومينفعش يبدأ برقم.</li><li>ممكن يحتوي أرقام بعد أول حرف: <code class="inl" dir="ltr">student1</code> صح، لكن <code class="inl" dir="ltr">2age</code> غلط.</li><li>مفيش مسافات ولا رموز زي <code class="inl" dir="ltr">@</code> و<code class="inl" dir="ltr">#</code> و<code class="inl" dir="ltr">-</code> و<code class="inl" dir="ltr">!</code>.</li><li>مينفعش يكون كلمة محجوزة زي <code class="inl" dir="ltr">class</code> أو <code class="inl" dir="ltr">int</code>.</li><li>الأسماء حساسة لحالة الحرف، ولازم تكون فريدة في نفس النطاق.</li><li>استخدم camelCase للأسماء المحلية: <code class="inl" dir="ltr">studentName</code> و<code class="inl" dir="ltr">totalPrice</code>.</li></ul>
+<p>كلمة <code class="inl" dir="ltr">var</code> بتخلي المترجم يستنتج النوع من القيمة الأولى: <code class="inl" dir="ltr">var population = 67000000;</code> بيطلع int، و<code class="inl" dir="ltr">var price = 4.99M;</code> بيطلع decimal، و<code class="inl" dir="ltr">var fruit = "Apples";</code> بيطلع string. و<code class="inl" dir="ltr">var</code> مش معناها إن النوع بيتغير، النوع بيتثبت وقت الترجمة.</p>
+<p>أخطاء شائعة: نوع غلط زي <code class="inl" dir="ltr">int age = "twenty";</code>، أو قراءة متغير قبل ما تدي له قيمة، أو اسم مش واضح. اختار النوع اللي يمثّل البيانات بدقة.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة، مشغّل فعلاً: اسم ودرجة وحالة</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+string studentName = "Noura";
+int mark = 85;
+mark = mark + 5;
+bool passed = mark &gt;= 60;
+
+Console.WriteLine(studentName);
+Console.WriteLine(mark);
+Console.WriteLine(passed);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+Noura
+90
+True
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">string studentName = "Noura";</code> عرّف متغير نصي وحط فيه Noura.</li><li><code class="inl" dir="ltr">int mark = 85;</code> عرّف متغير صحيح وابتدى بـ 85.</li><li><code class="inl" dir="ltr">mark = mark + 5;</code> قرا القيمة القديمة 85، زوّد عليها 5، وحط الناتج 90 في نفس المتغير.</li><li><code class="inl" dir="ltr">bool passed = mark &gt;= 60;</code> قارن 90 بـ 60، والمقارنة صح، فالمتغير المنطقي خد true.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(studentName);</code> طبع Noura، واللي بعده طبع 90 مش 85، لأن القيمة اتعدّلت قبل الطباعة.</li><li>الطباعة التالتة طلّعت <code class="inl" dir="ltr">True</code> بحرف كبير، لأن دي طريقة C# في طباعة قيم bool.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: «إيه نوع كل متغير في المثال؟» الإجابة بالترتيب: string و int و int و bool. و«أنهي عبارة عدّلت القيمة؟» هي <code class="inl" dir="ltr">mark = mark + 5;</code>.</li><li>سؤال var: النوع بيتحدد وقت الترجمة ومش بيتغير بعد كده، فـ <code class="inl" dir="ltr">var</code> مش نوع ديناميكي.</li></ul></div>
+<h2 class="sec">5. النصوص: char و string</h2>
+<div class="sec-en">Text: char and string</div><div class="sec-rule"></div>
+<div class="txt"><p>في C# نوعين أساسيين للنص: <code class="inl" dir="ltr">char</code> للحرف الواحد، و<code class="inl" dir="ltr">string</code> للمتتالية: <code class="inl" dir="ltr">char initial = 'A';</code> و<code class="inl" dir="ltr">string name = "Bob";</code>. وخد بالك: حرف واحد عند المستخدم ممكن يحتاج قيمتين char (surrogate pair).</p>
+<p>علامات التنصيص جزء من قواعد اللغة وبتحدد النوع: التنصيص المفرد <code class="inl" dir="ltr">'A'</code> حرف، والمزدوج <code class="inl" dir="ltr">"Bob"</code> نص. ورقم التليفون بيتخزن string مش رقم، لأنه ممكن يكون فيه رموز وأصفار في الأول.</p>
+<p>في النص العادي، الشرطة المائلة بتقدّم حرف خاص: <code class="inl" dir="ltr">\n</code> سطر جديد، <code class="inl" dir="ltr">\t</code> مسافة جدولة، <code class="inl" dir="ltr">\\</code> شرطة عادية، <code class="inl" dir="ltr">\"</code> تنصيص جوه النص، <code class="inl" dir="ltr">\0</code> حرف null، و<code class="inl" dir="ltr">\u0041</code> بيطلع A.</p>
+<p>النص المتداخل (interpolated string) بيبدأ بـ <code class="inl" dir="ltr">$</code>، وجوه الأقواس بتحط تعبيرات: <code class="inl" dir="ltr">$"Name: {name}, Age: {age}"</code>، والتعبير ممكن يكون عملية زي <code class="inl" dir="ltr">{price * quantity:C}</code>، والـ <code class="inl" dir="ltr">C</code> تنسيق عملة.</p>
+<p>التنسيق بيغيّر شكل العرض، مش القيمة نفسها.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة المحلول: رسالة من سطرين</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+string student = "Maha";
+int completedTasks = 4;
+int totalTasks = 5;
+
+string message = $"Student: {student}\nProgress: {completedTasks}/{totalTasks}";
+
+Console.WriteLine(message);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+Student: Maha
+Progress: 4/5
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">string student = "Maha";</code> نص فيه اسم الطالب.</li><li><code class="inl" dir="ltr">int completedTasks = 4;</code> و<code class="inl" dir="ltr">int totalTasks = 5;</code> عددين صحيحين.</li><li>السطر <code class="inl wrap" dir="ltr">$"Student: {student}\nProgress: {completedTasks}/{totalTasks}"</code> بيبني نص واحد: علامة <code class="inl" dir="ltr">$</code> بتخليه متداخل، فـ <code class="inl" dir="ltr">{student}</code> بقت Maha و<code class="inl" dir="ltr">{completedTasks}</code> بقت 4 و<code class="inl" dir="ltr">{totalTasks}</code> بقت 5.</li><li>الـ <code class="inl" dir="ltr">\n</code> جوه النص مش بيتطبع، بيتحول لسطر جديد وقت التشغيل، عشان كده الرسالة طلعت على سطرين.</li><li>الشرطة <code class="inl" dir="ltr">/</code> بين 4 و5 حرف عادي، فطلعت 4/5 زي ما هي.</li><li><code class="inl" dir="ltr">Console.WriteLine(message);</code> طبع النص كامل: سطر فيه Student: Maha، وسطر تحته فيه Progress: 4/5.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: «إيه الفرق بين A بين تنصيص مفرد و A بين تنصيص مزدوج؟» الأول char والتاني string، والتنصيص هو اللي بيحدد النوع.</li><li>لو السؤال عن <code class="inl" dir="ltr">\n</code>: بيتحول لسطر جديد وقت التشغيل، ومش بيظهر في الناتج كنص.</li></ul></div>
+<h2 class="sec">6. القيم المنطقية</h2>
+<div class="sec-en">Boolean values</div><div class="sec-rule"></div>
+<div class="txt"><p>القيمة المنطقية (Boolean) ليها حالتين بس: <code class="inl" dir="ltr">true</code> و<code class="inl" dir="ltr">false</code>. النوع اسمه <code class="inl" dir="ltr">bool</code>، والقيم بتتكتب بحروف صغيرة.</p>
+<p>علامات التنصيص بتغيّر النوع: <code class="inl" dir="ltr">bool isOpen = true;</code> قيمة منطقية، لكن <code class="inl" dir="ltr">string status = "true";</code> نص فيه أربع حروف. فمتحطش تنصيص حول true و false.</p>
+<p>القيم المنطقية أكتر استخدامًا في التحكم في مسار البرنامج: <code class="inl" dir="ltr">bool hasPermission = true;</code> معناها الدخول مسموح، و<code class="inl" dir="ltr">bool isComplete = false;</code> معناها المهمة لسه ما خلصتش.</p>
+<p>الشرط المنطقي بيحدد أي عبارات تتنفذ: <code class="inl wrap" dir="ltr">if (isLoggedIn) { Console.WriteLine("Welcome"); }</code>، وبما إن <code class="inl" dir="ltr">isLoggedIn</code> بـ true فالرسالة بتظهر. وده مقدمة للتفريع، والتفريع واللوبات بييجوا بالتفصيل في الجزء الثالث.</p>
+<p>القيمة الافتراضية <code class="inl" dir="ltr">default(bool)</code> هي <code class="inl" dir="ltr">False</code>، ودي حاجة مختلفة عن القيمة الثابتة true، ومفيدة لما تصفّر قيمة.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: صحيح وخطأ ومقارنة</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+bool happy = true;
+bool sad = false;
+
+Console.WriteLine(happy);
+Console.WriteLine(sad);
+Console.WriteLine(default(bool));
+
+int mark = 85;
+bool passed = mark &gt;= 60;
+Console.WriteLine(passed);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+True
+False
+False
+True
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">bool happy = true;</code> قيمة منطقية صحيحة، و<code class="inl" dir="ltr">bool sad = false;</code> قيمة منطقية خاطئة.</li><li><code class="inl" dir="ltr">Console.WriteLine(happy);</code> طبع <code class="inl" dir="ltr">True</code>، و<code class="inl" dir="ltr">Console.WriteLine(sad);</code> طبع <code class="inl" dir="ltr">False</code>، بحرف كبير في الأول لأن دي طريقة C# في طباعة bool.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(default(bool));</code> طبع <code class="inl" dir="ltr">False</code>، لأن القيمة الافتراضية للنوع bool هي false.</li><li><code class="inl" dir="ltr">int mark = 85;</code> عرّف رقم، و<code class="inl" dir="ltr">bool passed = mark &gt;= 60;</code> قارن، والمقارنة صح فالمتغير خد true.</li><li><code class="inl" dir="ltr">Console.WriteLine(passed);</code> طبع <code class="inl" dir="ltr">True</code>، فالناتج أربع سطور بالترتيب: True ثم False ثم False ثم True.</li><li>لاحظ إن الطباعة بتطلع True و False بحرف كبير، لكن في الكود بتكتبها true و false بحروف صغيرة.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شائع: الفرق بين <code class="inl" dir="ltr">true</code> و<code class="inl" dir="ltr">"true"</code>: الأول قيمة منطقية، والتاني نص، والتنصيص هو الفرق.</li><li>لو السؤال عن القيمة الافتراضية: <code class="inl" dir="ltr">default(bool)</code> بتطلع False، وممكن تيجي في سؤال عن تصفير متغير.</li></ul></div>
+<h2 class="sec">7. أنواع القيمة وأنواع المراجع وكلمة new</h2>
+<div class="sec-en">Value types, reference types and new</div><div class="sec-rule"></div>
+<div class="txt"><p>المتغير المحلي بيتعرّف جوه دالة، وبيعيش طول ما الدالة شغالة، ولما الدالة ترجع الذاكرة بتتحرر. وأنواع القيمة وأنواع المرجع بيختلفوا في إزاي الذاكرة بتتحرر.</p>
+<ul><li>أنواع القيمة: <code class="inl" dir="ltr">int</code> و<code class="inl" dir="ltr">bool</code> و<code class="inl" dir="ltr">double</code> و<code class="inl" dir="ltr">decimal</code> و<code class="inl" dir="ltr">DateTime</code>.</li><li>أنواع المرجع: <code class="inl" dir="ltr">string</code> والمصفوفات (arrays) والكلاسات (classes) والكائنات (objects).</li><li>أنواع القيمة بتخزن القيمة نفسها، وأنواع المرجع بتخزن عنوان (reference) للكائن.</li></ul>
+<p>لما تكتب النوع صريح قبل الاسم، المترجم يعرف النوع، والقيمة الأولى لازم تكون متوافقة: <code class="inl" dir="ltr">int population = 67_000_000;</code> و<code class="inl" dir="ltr">double weight = 1.88;</code> و<code class="inl" dir="ltr">decimal price = 4.99M;</code> و<code class="inl" dir="ltr">string fruit = "Apples";</code> و<code class="inl" dir="ltr">char letter = 'Z';</code> و<code class="inl" dir="ltr">bool happy = true;</code>.</p>
+<p>كلمة <code class="inl" dir="ltr">new</code> بتحجز و/أو بتهيئ ذاكرة، وهل هي مطلوبة ولا لأ بيتوقف على النوع. لأنواع المرجع <code class="inl" dir="ltr">new</code> بتنشئ كائن وبترجع مرجع له. ولأنواع القيمة <code class="inl" dir="ltr">new</code> بتهيئ القيمة، مع إن مكان المتغير المحلي محجوز أصلًا وقت التعريف.</p>
+<p><code class="inl" dir="ltr">Person bob;</code> بتعرّف متغير يقدر يشاور على كائن Person، وفي اللحظة دي مفيش كائن اتخلق، وقيمة المتغير <code class="inl" dir="ltr">null</code>. وبعد <code class="inl" dir="ltr">bob = new Person();</code> الكائن بيتحجز وبيتبني، والمرجع بيتحط في bob.</p>
+<p><code class="inl" dir="ltr">new Person()</code> بيحجز ذاكرة للكائن، وبينادي الباني (constructor) اللي بيهيئ حالته، وبيرجع مرجع للكائن الجديد. ولو كتبت <code class="inl wrap" dir="ltr">new Person("Bob", "Smith", 45)</code> فالوسائط هي اللي بتهيئ الحالة.</p>
+<p>وأنواع القيمة كمان بتستخدم new للتهيئة لما مفيش صيغة ثابتة: <code class="inl" dir="ltr">new DateTime(1995, 2, 23)</code> و<code class="inl" dir="ltr">new Point(10, 20)</code>، وفي C# 9 وطالع ممكن تكتب <code class="inl wrap" dir="ltr">DateTime birthdate2 = new(1995, 2, 23);</code>.</p>
+<p>تصوّر غلط شائع: new مش معناها «عرّف متغير»، والتعريف لوحده مش بينشئ كائن. واسأل نفسك دايمًا: إيه اللي اتعرّف، وإيه اللي اتخلق، وإيه اللي اتسند.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: عرّف، وبعدين أنشئ</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+Person? bob = null;                       // declared, no object yet
+Console.WriteLine(bob == null);
+
+bob = new Person();                       // object created, reference assigned
+bob.Name = "Bob";
+
+Console.WriteLine(bob.Name);
+Console.WriteLine(bob == null);
+
+public class Person
+{
+    public string Name = "";
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+True
+Bob
+False
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">Person? bob = null;</code> عرّف متغير مرجعي، وعلامة <code class="inl" dir="ltr">?</code> بتقول إن null مسموح، ومفيش كائن لسه خالص.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(bob == null);</code> قارن، فطبع <code class="inl" dir="ltr">True</code>، لأن المتغير مش بيشاور على أي كائن.</li><li><code class="inl" dir="ltr">bob = new Person();</code> هنا بس اتخلق الكائن: <code class="inl" dir="ltr">new</code> حجزت ذاكرة ونادت الباني، والمرجع اتسند لـ bob.</li><li><code class="inl" dir="ltr">bob.Name = "Bob";</code> وصل للكائن عن طريق المرجع وحط في الحقل Name.</li><li><code class="inl" dir="ltr">Console.WriteLine(bob.Name);</code> طبع <code class="inl" dir="ltr">Bob</code>، لأن الكائن بقى موجود وجواه قيمة.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(bob == null);</code> طبع <code class="inl" dir="ltr">False</code>، لأن bob بقى بيشاور على كائن حقيقي. فالناتج: True ثم Bob ثم False.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال كلاسيكي: لو <code class="inl" dir="ltr">Person b = a;</code> وبعدين غيّرت في b، هل a بيتغير؟ أيوه، لأن الاتنين بيشاوروا على نفس الكائن، بخلاف <code class="inl" dir="ltr">int</code> اللي بيتنسخ.</li><li>new مش شرط لكل نوع قيمة: <code class="inl" dir="ltr">int</code> و<code class="inl" dir="ltr">bool</code> ليهم قيم ثابتة، لكن <code class="inl" dir="ltr">DateTime</code> و<code class="inl" dir="ltr">Point</code> بيتعملوا بـ new للتهيئة.</li></ul></div>
+<h2 class="sec">8. إظهار الناتج للمستخدم</h2>
+<div class="sec-en">Displaying output to the user</div><div class="sec-rule"></div>
+<div class="txt"><p><code class="inl" dir="ltr">Console.Write</code> بيطبع من غير ما ينزل سطر، و<code class="inl" dir="ltr">Console.WriteLine</code> بيطبع وبعدين ينزل سطر. استخدم Write لما الإخراج اللي بعده يبقى على نفس السطر، وWriteLine لما كل حاجة تبقى في سطر لوحدها.</p>
+<p>التنسيق (formatted output) بيجمع نص مع قيم جاية من متغيرات وتعبيرات، ويتحكم في شكل القيمة: عملة، نسبة، أعمدة متراصة. والأمثلة بتعرض الوسائط المرقمة والنص المتداخل، والتنسيق بيغيّر الشكل مش القيمة.</p>
+<p>الوسائط المرقمة: <code class="inl wrap" dir="ltr">Console.WriteLine("{0} {1} lived in {2}.", arg0: "Roger", arg1: "Cevung", arg2: "Stockholm");</code>، والفهرس يبدأ من صفر، فـ <code class="inl" dir="ltr">{0}</code> أول وسيط. ومثال تاني: <code class="inl wrap" dir="ltr">Console.WriteLine("{0} + {1} = {2}", 2, 3, 5);</code> بيطبع 2 + 3 = 5.</p>
+<p>شكل عنصر التنسيق: <code class="inl wrap" dir="ltr">{ index [, alignment ] [ : formatString ] }</code>، زي <code class="inl" dir="ltr">{0,6:N0}</code>: الصفر أول وسيط، و<code class="inl" dir="ltr">,6</code> عرض 6 بمحاذاة يمين، و<code class="inl" dir="ltr">N0</code> رقم بفواصل وبدون كسور.</p>
+<ul><li><code class="inl" dir="ltr">C</code> عملة، و<code class="inl" dir="ltr">N</code> رقم بفواصل، و<code class="inl" dir="ltr">D</code> أرقام صحيحة بدون فواصل.</li><li><code class="inl" dir="ltr">B</code> ثنائي (13 تطلع 1101)، و<code class="inl" dir="ltr">X</code> ست عشري (255 تطلع FF)، و<code class="inl" dir="ltr">E</code> أسّي.</li><li>الدقة بعد الكود: <code class="inl" dir="ltr">C0</code> عملة بدون كسور، و<code class="inl" dir="ltr">N4</code> أربع كسور.</li><li>عرض موجب يحاذي يمين، وسالب يحاذي شمال، والعرض حد أدنى مش أقصى.</li></ul>
+<p>الصيغ المخصصة: <code class="inl" dir="ltr">0</code> مكان رقم وبتحط صفر لو مفيش، و<code class="inl" dir="ltr">#</code> مكان رقم وبتسيب فراغ لو مفيش، فـ <code class="inl" dir="ltr">{0:0000.00}</code> على 123.4 بتطلع 0123.40، و<code class="inl" dir="ltr">{0:####.##}</code> بتطلع 123.4. والفاصلة بتضيف فواصل الآلاف، و<code class="inl" dir="ltr">%</code> بتضرب في 100، والفاصلة المنقوطة بتفصل موجب وسالب وصفر زي <code class="inl" dir="ltr">{0:[0];(0);Zero}</code>.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: جدول مبني من العروض</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+Console.WriteLine("{0,-10} {1,6}", "Name", "Count");
+Console.WriteLine("{0,-10} {1,6:N0}", "Apples", 1234);
+Console.WriteLine("{0,-10} {1,6:N0}", "Bananas", 56789);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+Name        Count
+Apples      1,234
+Bananas    56,789
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li>السطر الأول بيطبع صف العناوين: <code class="inl" dir="ltr">{0,-10}</code> خد "Name" وحاذاه شمال في عرض 10، و<code class="inl" dir="ltr">{1,6}</code> خد "Count" وحاذاه يمين في عرض 6.</li><li>السطر التاني بيطبع Apples بنفس العروض، والرقم 1234 بيتنسق بـ <code class="inl" dir="ltr">N0</code> فطلع <code class="inl" dir="ltr">1,234</code> بفاصلة الآلاف وبدون كسور.</li><li>السطر التالت نفس الحكاية مع 56789 فطلع <code class="inl" dir="ltr">56,789</code>.</li><li>العرض 10 حد أدنى: كلمة Bananas طولها 7 فخدت 3 مسافات زيادة، وعشان كده الأعمدة فضلت متراصة تحت بعض.</li><li><code class="inl" dir="ltr">N0</code> مش بيغيّر الرقم، هو بس بيضيف الفاصلة ويشيل الكسور في العرض.</li><li>الناتج تلات سطور، كل سطر عمودين: Name و Count، وبعدهم Apples و 1,234، وبعدهم Bananas و 56,789.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: <code class="inl" dir="ltr">{0}</code> بيشاور على أنهي وسيط؟ الأول، لأن الترقيم يبدأ من صفر مش من واحد.</li><li>سؤال الفرق بين <code class="inl" dir="ltr">0</code> و<code class="inl" dir="ltr">#</code>: الأولى بتحط صفر ناقص، والتانية بتسيب فراغ. و<code class="inl" dir="ltr">C0</code> عملة بدون كسور.</li></ul></div>
+<h2 class="sec">9. قراءة المدخلات من المستخدم</h2>
+<div class="sec-en">Getting input from the user</div><div class="sec-rule"></div>
+<div class="txt"><p>تطبيقات الكونسول بتقرا بيانات وتعرض نتائج كنص. <code class="inl" dir="ltr">Console.ReadLine()</code> بيقرا سطر، وبيستنى لحد ما المستخدم يكتب ويضغط Enter، وبيرجع نص (string) مش رقم.</p>
+<p><code class="inl wrap" dir="ltr">string firstName = Console.ReadLine();</code> بيقرا السطر اللي بعده من المدخل وبيرجعه نص، وممكن يرجع null لو المدخل خلص.</p>
+<p>عشان تسأل المستخدم: <code class="inl wrap" dir="ltr">Console.Write("Type your first name and press ENTER: ");</code> وبعدها ReadLine، والمؤشر بيفضل بعد الرسالة فيكتب على نفس السطر.</p>
+<p>المثال بيقرا اسم وسن، والاتنين بيتخزنوا string، والطباعة بتستخدم نص متداخل <code class="inl wrap" dir="ltr">$"Hello {firstName}, you look good for {age}."</code>.</p>
+<p>السن متخزن string لأن ReadLine بيرجع نص، والكود مش بيعمل حسابات. ولو محتاج تحسب، لازم تحوّل الأول (parse).</p>
+<p>مع .NET 6 وطالع، التحذير بيقول إن ReadLine ممكن يرجع null. والحل: <code class="inl" dir="ltr">string? firstName</code> (بتقول إن null مسموح) أو <code class="inl" dir="ltr">!</code> (إسكات التحذير). والاتنين مش بيحولوا النوع.</p>
+<p>الفرق بين النص الفاضي <code class="inl" dir="ltr">""</code> و<code class="inl" dir="ltr">null</code>: الأول نص فيه صفر حروف، والتاني مفيش كائن أصلًا. والضغط على Enter على سطر فاضي عادة بيدي نص فاضي.</p>
+<p>أخطاء شائعة: ReadLine مش بيحول تلقائي، وEnter مش معناها null، و<code class="inl" dir="ltr">!</code> مش فحص وقت التشغيل، و<code class="inl" dir="ltr">string?</code> معناها null مسموح مش لازم.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة، مشغّل فعلاً: الاسم والسن</div>
+<div class="pair"><div class="col"><pre class="code">using System;
+
+Console.Write("Type your first name and press ENTER: ");
+string? firstName = Console.ReadLine();
+
+Console.Write("Type your age and press ENTER: ");
+string age = Console.ReadLine()!;
+
+Console.WriteLine($"Hello {firstName}, you look good for {age}.");</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out"><span class="cmd">$ dotnet run</span>
+Type your first name and press ENTER: <span class="in">Gary</span>
+Type your age and press ENTER: <span class="in">34</span>
+Hello Gary, you look good for 34.
+</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">Console.Write(...)</code> طبع السؤال من غير سطر جديد، فالمستخدم كتب بعده على نفس السطر.</li><li><code class="inl wrap" dir="ltr">string? firstName = Console.ReadLine();</code> استنى السطر، والمستخدم كتب Gary، فالنتيجة "Gary" واتخزنت في المتغير.</li><li>السؤال التاني طلع، والمستخدم كتب 34، واتخزن في <code class="inl" dir="ltr">string age</code> بعلامة <code class="inl" dir="ltr">!</code> عشان تسكت تحذير الـ null.</li><li><code class="inl wrap" dir="ltr">$"Hello {firstName}, you look good for {age}."</code> بنى النص: <code class="inl" dir="ltr">{firstName}</code> بقت Gary و<code class="inl" dir="ltr">{age}</code> بقت 34.</li><li>الطباعة طلعت سطر واحد: Hello Gary, you look good for 34.</li><li>خد بالك إن <code class="inl" dir="ltr">34</code> نص مش رقم، فلو جمعت عليه <code class="inl" dir="ltr">1</code> هيطلع <code class="inl" dir="ltr">"341"</code> مش <code class="inl" dir="ltr">35</code>، وده اللي بيحتاج تحويل.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شائع: ليه السن متخزن string؟ لأن ReadLine بيرجع نص، والتحويل بيتم لوحده بـ <code class="inl" dir="ltr">int.Parse</code> أو <code class="inl" dir="ltr">Convert.ToInt32</code>.</li><li>الفرق بين <code class="inl" dir="ltr">string?</code> و<code class="inl" dir="ltr">!</code>: الأول بيسمح بـ null للمترجم، والتاني بيسكت التحذير بس ومش بيفحص وقت التشغيل.</li></ul></div>
+<h2 class="sec">شكل الامتحان</h2><div class="sec-en">Exam shapes</div><div class="sec-rule"></div>
+<div class="txt"><p>التمارين دي على نفس نمط اللي في أوراق الكويز: توقّع الناتج، واكتشف الغلط، واقرا الكود.</p></div>
+<div class="exam">
+<div class="k">توقّع الناتج</div><div class="q">إيه اللي هيطلع من الكود ده؟</div>
+<pre class="code">int x = 7;
+x = x + 3;
+Console.WriteLine(x);
+Console.WriteLine("x");</pre>
+<div class="a"><b>الإجابة:</b> الأول بيطبع 10، لأن <code class="inl" dir="ltr">x</code> اتغير لـ 10. والتاني بيطبع الحرف x نفسه، لأن التنصيص بيخليه نص مش اسم متغير.</div></div>
+<div class="exam">
+<div class="k">اكتشف الغلط</div><div class="q">الكود ده مش بيترجم. ليه؟</div>
+<pre class="code">int age = "20";
+Console.WriteLine(age);</pre>
+<div class="a"><b>الإجابة:</b> لأن <code class="inl" dir="ltr">int</code> بياخد أرقام صحيحة، و<code class="inl" dir="ltr">"20"</code> نص. التصليح: <code class="inl" dir="ltr">int age = 20;</code> من غير تنصيص، أو تحويل صريح زي <code class="inl" dir="ltr">int.Parse("20")</code>.</div></div>
+<div class="exam">
+<div class="k">قراءة كود</div><div class="q">إيه الفرق بين السطرين دول؟</div>
+<pre class="code">char a = 'A';
+string b = "A";</pre>
+<div class="a"><b>الإجابة:</b> الاتنين بيطبعوا A، لكن <code class="inl" dir="ltr">char</code> حرف واحد بتنصيص مفرد، و<code class="inl" dir="ltr">string</code> متتالية بتنصيص مزدوج. و<code class="inl" dir="ltr">b.Length</code> هتطلع 1، أما char فملهاش Length.</div></div>
+<h2 class="sec">تمارين للطلبة</h2><div class="sec-en">Practice</div><div class="sec-rule"></div>
+<div class="prac"><div class="q">1. اكتب برنامج يطبع اسمك وسنّك، الاسم بسطر والسن بسطر تحته.</div>
+</div>
+<div class="prac"><div class="q">2. إيه ناتج الكود ده؟ وليه؟</div>
+<pre class="code">int score = 10;
+score = score + 5;
+Console.WriteLine(score);
+Console.WriteLine(score + "5");</pre>
+</div>
+<div class="prac"><div class="q">3. السطرين دول مش بيترجموا. صلّحهم.</div>
+<pre class="code">int 2age = 20;
+bool isOpen = "true";</pre>
+</div>
+<div class="prac"><div class="q">4. اكتب برنامج بيقرا اسم من المستخدم ويطبع تحية، وبعدين يقرا رقمين ويطبع مجموعهما.</div>
+</div>
+<div class="ansbox"><div class="at">الإجابات</div><ol><li><code class="inl" dir="ltr">Console.WriteLine("Ziad");</code> وبعدها <code class="inl" dir="ltr">Console.WriteLine(23);</code>، وكل واحدة بتنزل سطر جديد.</li><li>الأول بيطبع <code class="inl" dir="ltr">15</code>، والتاني بيطبع <code class="inl" dir="ltr">155</code>. الأول جمع رقم على رقم، والتاني جمع نص على رقم فبقى دمج نصوص: <code class="inl" dir="ltr">15</code> مع <code class="inl" dir="ltr">"5"</code> يطلع <code class="inl" dir="ltr">"155"</code>.</li><li>الأول: الاسم يبدأ بحرف أو <code class="inl" dir="ltr">_</code>، فتصير <code class="inl" dir="ltr">int age2 = 20;</code>. والتاني: <code class="inl" dir="ltr">bool isOpen = true;</code> من غير تنصيص، لأن التنصيص بيخليه string.</li><li><code class="inl wrap" dir="ltr">string? name = Console.ReadLine();</code> بعدها <code class="inl wrap" dir="ltr">Console.WriteLine($"Hello {name}");</code>، وللأرقام: <code class="inl wrap" dir="ltr">int a = int.Parse(Console.ReadLine()!);</code> و<code class="inl wrap" dir="ltr">int b = int.Parse(Console.ReadLine()!);</code> وبعدها <code class="inl" dir="ltr">Console.WriteLine(a + b);</code>.</li></ol></div>
+<footer>كل مثال هنا من ملف المحاضرة نفسه، والناتج تحته ناتج تشغيله الحقيقي.</footer>
+</div></body></html>
