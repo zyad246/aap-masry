@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضرة 10 · C#: العوامل والاختيار والتكرار والمصفوفات</title>
+<style>
+:root{--navy:#0f4c81;--ink:#1b2027;--muted:#77808b;--line:#e2e8ee;--bg:#f7f9fb;--hint:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.9;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 70px}
+header.top{background:var(--navy);color:#fff;padding:24px 24px 20px;margin-bottom:22px}
+header.top .in{max-width:1120px;margin:0 auto}
+header.top .c{font-size:12px;color:#c7dbee;letter-spacing:.3px}
+header.top h1{margin:6px 0 2px;font-size:27px}
+header.top .m{font-size:13px;color:#cfe1f1}
+h2.sec{font-size:20px;color:var(--navy);margin:38px 0 4px;line-height:1.5}
+.sec-en{font-family:'DejaVu Sans',sans-serif;font-size:12px;color:var(--muted);direction:ltr;
+  text-align:right;margin:0 0 10px}
+.sec-rule{height:2px;background:var(--navy);margin:0 0 16px}
+.txt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.txt p{margin:0 0 12px;font-size:16.5px}
+.txt p:last-child{margin-bottom:0}
+.txt ul{margin:0 0 12px;padding-inline-start:22px;font-size:16.5px}
+.txt li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15.5px}
+th{background:var(--navy);color:#fff;padding:8px 12px;text-align:right;font-weight:700}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.ex .h{font-weight:700;color:var(--navy);font-size:16px;margin-bottom:12px}
+.ex .h .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:11px;
+  padding:1px 7px;margin-left:8px;vertical-align:2px}
+.pair{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.col{min-width:0}
+pre.code{margin:0;padding:12px 14px;background:#f6f8fa;border:1px solid #e3e8ed;
+  border-right:3px solid var(--navy);border-radius:6px;font-family:'DejaVu Sans Mono',monospace;
+  font-size:13px;line-height:1.65;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab{font-size:11.5px;color:var(--muted);margin:0 0 6px}
+img.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+pre.out{margin:0;padding:12px 14px;background:#f7f9fb;border:1px solid #dde4ea;border-radius:6px;
+  font-family:'DejaVu Sans Mono',monospace;font-size:13px;line-height:1.65;direction:ltr;
+  text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.out .in{color:var(--navy);font-weight:700}
+pre.out .err{color:#a8261d}
+pre.out .cmd{color:#8a939d}
+.steps{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.steps .st{font-size:13px;color:var(--navy);font-weight:700;margin:0 0 8px}
+.steps ol{margin:0;padding-inline-start:26px;font-size:16px;line-height:1.95}
+.steps li{margin:0 0 7px}
+.hint{background:var(--hint);border:1px solid #f0d24b;border-radius:10px;padding:12px 16px;margin:0 0 20px}
+.hint .ht{font-size:12.5px;font-weight:700;color:#7a5a00;margin:0 0 6px;letter-spacing:.2px}
+.hint ul{margin:0;padding-inline-start:20px;font-size:15.5px;line-height:1.85}
+.hint li{margin:0 0 5px}
+.exam{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.exam .k{display:inline-block;background:#eef4fa;color:var(--navy);border-radius:6px;font-size:12px;
+  padding:2px 9px;margin-bottom:8px}
+.exam .q{font-weight:700;font-size:16px;margin:0 0 10px}
+.exam .a{margin:10px 0 0;font-size:15.5px}
+.exam .a b{color:var(--navy)}
+.ansbox{background:#f2f7f3;border:1px solid #cfe3d5;border-radius:12px;padding:16px 20px;margin:10px 0 0}
+.ansbox .at{font-size:13px;font-weight:700;color:#2c6b45;margin:0 0 8px}
+.ansbox ol{margin:0;padding-inline-start:22px;font-size:15.5px}
+.prac{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 14px}
+.prac .q{font-weight:700;margin:0 0 8px}
+code.inl{font-family:'DejaVu Sans Mono',monospace;font-size:13px;background:#f1f4f7;
+  border:1px solid #dde3e9;border-radius:3px;padding:0 3px;direction:ltr;unicode-bidi:isolate;
+  white-space:nowrap}
+code.inl.wrap{white-space:normal;overflow-wrap:anywhere;text-align:left}
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:1000px){.pair{grid-template-columns:1fr;gap:12px}}
+</style></head><body>
+<header class="top"><div class="in">
+<div class="c">Advanced Applications Programming</div>
+<h1>محاضرة 10 · C#: العوامل والاختيار والتكرار والمصفوفات</h1>
+<div class="m">الشرح من ملف المحاضرة، والأمثلة اللي فيه، وناتجها الحقيقي</div>
+</div></header><div class="wrap">
+<h2 class="sec">1. العوامل على المتغيرات</h2>
+<div class="sec-en">Operators on variables</div><div class="sec-rule"></div>
+<div class="txt"><p>العامل (operator) بينفذ عملية على مُعامِل واحد أو أكتر (operands)، والمُعامِل ممكن يكون متغير أو قيمة ثابتة أو تعبير. والتعبير بيطلع قيمة، وبعض العوامل بتعدّل المتغير نفسه. وسلوك العامل بيتوقف على نوع المُعامِلين.</p>
+<p>العامل الثنائي (binary) بيشتغل على مُعامِلين: <code class="inl" dir="ltr">operand1 operator operand2</code>. وأمثلته الحساب والمقارنة والمنطق والبت. وثنائي معناها اتنين مُعامِلين، مش حرفين في رمز العامل.</p>
+<p>العامل الأحادي (unary) بيشتغل على مُعامِل واحد، وممكن ييجي قبله (prefix) أو بعده (postfix): <code class="inl" dir="ltr">x++</code> و<code class="inl" dir="ltr">++x</code> و<code class="inl" dir="ltr">!</code> والناقص الأحادي و<code class="inl" dir="ltr">typeof</code> و<code class="inl" dir="ltr">nameof</code> و<code class="inl" dir="ltr">sizeof</code>.</p>
+<p>العامل الشرطي <code class="inl" dir="ltr">?:</code> بياخد تلاتة: الأول شرط منطقي، والتاني القيمة لو الشرط صح، والتالت لو غلط، زي <code class="inl wrap" dir="ltr">string result = x &gt; 3 ? "Greater than 3" : "Less than or equal to 3";</code>. وهو تعبير بينتج قيمة، ولو التفريع معقد استخدم <code class="inl" dir="ltr">if</code> و<code class="inl" dir="ltr">else</code>.</p>
+<p><code class="inl" dir="ltr">++</code> بيزوّد واحد و<code class="inl" dir="ltr">--</code> بينقص واحد. البادئ (prefix) بيغيّر المتغير الأول وبعدين يقيّم التعبير، واللاحق (postfix) بيقيّم التعبير الأول وبعدين يغيّر المتغير.</p>
+<p>عوامل تانية: <code class="inl" dir="ltr">!</code> بتعكس القيمة المنطقية، والناقص بيغيّر الإشارة، و<code class="inl" dir="ltr">typeof(T)</code> بترجع كائن النوع، و<code class="inl" dir="ltr">nameof(x)</code> بترجع الاسم كنص، و<code class="inl" dir="ltr">sizeof(int)</code> بترجع الحجم بالبايت، وده 4 للـ int.</p>
+<p>الحساب: <code class="inl" dir="ltr">+</code> و<code class="inl" dir="ltr">-</code> و<code class="inl" dir="ltr">*</code> و<code class="inl" dir="ltr">/</code> و<code class="inl" dir="ltr">%</code>. مع الأعداد الصحيحة القسمة بترمي الكسر، فـ <code class="inl" dir="ltr">11 / 3</code> تساوي <code class="inl" dir="ltr">3</code>، والباقي <code class="inl" dir="ltr">11 % 3</code> يساوي <code class="inl" dir="ltr">2</code>، و<code class="inl" dir="ltr">14 % 2 == 0</code> معناها العدد زوجي. ولو فيه مُعامِل عشري القسمة تطلع كسر تقريبي: <code class="inl" dir="ltr">11.0 / 3</code> تطلع <code class="inl" dir="ltr">3.6666666666666665</code>.</p>
+<p>الإسناد: <code class="inl" dir="ltr">=</code> بتحط قيمة، والمركّب <code class="inl" dir="ltr">+=</code> و<code class="inl" dir="ltr">-=</code> و<code class="inl" dir="ltr">*=</code> و<code class="inl" dir="ltr">/=</code> بيجمعوا عملية مع إسناد: <code class="inl" dir="ltr">int p = 6;</code> ثم <code class="inl" dir="ltr">p += 3;</code> يبقى <code class="inl" dir="ltr">9</code>.</p>
+<p>المنطقية: <code class="inl" dir="ltr">&amp;</code> (AND) بتطلع true لو الاتنين true، و<code class="inl" dir="ltr">|</code> (OR) لو واحد على الأقل true، و<code class="inl" dir="ltr">^</code> (XOR) لو واحد بس true. والاتنين دول بيقيّموا المُعامِلين كلهم.</p>
+<p>أما <code class="inl" dir="ltr">&amp;&amp;</code> و<code class="inl" dir="ltr">||</code> ففيهم قصّ الدائرة (short-circuit): في <code class="inl" dir="ltr">A &amp;&amp; B</code> لو A غلط بيتخطى B، وفي <code class="inl" dir="ltr">A || B</code> لو A صح بيتخطى B.</p>
+<p>وفي التعبير المركّب: النقطة <code class="inl" dir="ltr">.</code> للوصول لعضو، و<code class="inl" dir="ltr">( )</code> لاستدعاء دالة، و<code class="inl" dir="ltr">names[0</code>] للوصول لعنصر، و<code class="inl" dir="ltr">=</code> للإسناد، زي <code class="inl" dir="ltr">age.ToString()[0</code>] اللي بتحوّل الرقم لنص وتاخد أول حرف.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: قبل وبعد، تتبّع حالة المتغيرات</div>
+<div class="pair"><div class="col"><pre class="code">int x = 3;
+
+int y = x++;
+Console.WriteLine($"y = x++  -&gt;  y = {y}, x = {x}");
+
+int z = ++x;
+Console.WriteLine($"z = ++x  -&gt;  z = {z}, x = {x}");</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">y = x++  -&gt;  y = 3, x = 4
+z = ++x  -&gt;  z = 5, x = 5</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">int x = 3;</code> البداية: المتغير x قيمته 3.</li><li><code class="inl" dir="ltr">int y = x++;</code> هنا الـ <code class="inl" dir="ltr">++</code> بعد المتغير، فالتعبير بياخد القيمة القديمة 3، وy بتاخد 3، وبعدها x بيبقى 4.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine($"y = x++  -&gt;  y = {y}, x = {x}");</code> بيطبع القيمتين، فالسطر الأول في الناتج: y = 3 و x = 4.</li><li><code class="inl" dir="ltr">int z = ++x;</code> هنا الـ <code class="inl" dir="ltr">++</code> قبل المتغير، فـ x بيبقى 5 الأول، وبعدين التعبير بياخد 5، فz بتاخد 5.</li><li>الطباعة التانية بتطلع z = 5 و x = 5، لأن التعبيرين شغالين على نفس المتغير x، والتاني بيبدأ من 4 مش من 3.</li><li>القاعدة: postfix بياخد القديم وبعدين يزوّد، وprefix بيزوّد الأول وبعدين ياخد. واتتبّع سطر ورا سطر بدل ما تخمّن من القيم الأخيرة.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شبه مضمون: الفرق بين <code class="inl" dir="ltr">x++</code> و<code class="inl" dir="ltr">++x</code>. اللاحق بياخد القيمة القديمة، والبائد بياخد الجديدة.</li><li>سؤال تاني متكرر: 11 / 3 تساوي 3 لأن القسمة صحيحة، لكن 11.0 / 3 تطلع كسر. والباقي <code class="inl" dir="ltr">%</code> بيتسأل عنه في الزوجي والفردي.</li></ul></div>
+<h2 class="sec">2. عبارات الاختيار</h2>
+<div class="sec-en">Selection statements</div><div class="sec-rule"></div>
+<div class="txt"><p>عبارات الاختيار بتحدد أي عبارات تتنفذ حسب شرط أو قيمة. وفي C# اثنين أساسيين: <code class="inl" dir="ltr">if</code> و<code class="inl" dir="ltr">switch</code>. استخدم <code class="inl" dir="ltr">if</code> لما الشروط مستقلة أو فيها مدى ومنطق مركب، واستخدم <code class="inl" dir="ltr">switch</code> لما تعبير واحد بيتقارن ببدائل كتير.</p>
+<p><code class="inl" dir="ltr">if</code> بيقيّم شرط منطقي، ولو صح بتتنفذ الكتلة اللي بعده. و<code class="inl" dir="ltr">else</code> اختياري وبيتنفذ لو الشرط غلط، و<code class="inl" dir="ltr">else if</code> بتسمح باختبار شروط ورا بعض بالترتيب: أول شرط صح هو اللي بيتنفذ، والباقي بيتخطى، والترتيب بيفرق لما الشروط تتداخل.</p>
+<p>مثال التحقق من طول كلمة السر: <code class="inl" dir="ltr">password.Length</code> بترجع عدد الحروف، والمقارنة <code class="inl" dir="ltr">password.Length &lt; 8</code> بتطلع قيمة منطقية، والبرنامج بيختار الرسالة على أساسها. وده فحص للطول بس، مش لقوة كلمة السر.</p>
+<p>استخدم الأقواس دايمًا مع <code class="inl" dir="ltr">if</code>: الإزاحة (indentation) مش بتعرّف كتلة في C#، الأقواس هي اللي بتعرّفها. فلو سبتها، عبارة واحدة بس هي اللي بتتبع الشرط، واللي بعدها بيتنفذ على طول حتى لو الشرط غلط.</p>
+<p>مطابقة النمط بـ <code class="inl" dir="ltr">is</code>: <code class="inl" dir="ltr">if (value is int number)</code> بتختبر النوع وتعرّف متغير من النوع ده جوه فرع الصح، وده أأمن من افتراض النوع. ولو القيمة نص <code class="inl" dir="ltr">"3"</code> النمط بيفشل، ومفيش تحويل تلقائي.</p>
+<p><code class="inl" dir="ltr">switch</code> بيقارن تعبير واحد بمجموعة حالات، وكل حالة ليها <code class="inl" dir="ltr">break</code>، و<code class="inl" dir="ltr">default</code> بتمسك أي قيمة تانية. وحالات كتير ممكن تشترك في نفس الكتلة لو مفيش عبارات بينهم، زي <code class="inl" dir="ltr">case 3:</code> و<code class="inl" dir="ltr">case 4:</code> ورا بعض.</p>
+<p><code class="inl" dir="ltr">Random.Shared.Next(1, 7)</code> بيرجع من 1 لـ 6، لأن الحد الأول داخل والحد التاني مش داخل.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: سلسلة if و else if، أول شرط صح بيفوز</div>
+<div class="pair"><div class="col"><pre class="code">static void Grade(int score)
+{
+    Console.Write($"score {score}: ");
+
+    if (score &gt;= 90)
+    {
+        Console.WriteLine("A");
+    }
+    else if (score &gt;= 80)
+    {
+        Console.WriteLine("B");
+    }
+    else if (score &gt;= 70)
+    {
+        Console.WriteLine("C");
+    }
+    else
+    {
+        Console.WriteLine("Review needed");
+    }
+}
+
+Grade(95);
+Grade(85);
+Grade(72);
+Grade(40);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">score 95: A
+score 85: B
+score 72: C
+score 40: Review needed</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li>الدالة <code class="inl" dir="ltr">Grade(int score)</code> بتطبع الدرجة الأول من غير سطر جديد، وبعدين بتدخل على سلسلة الشروط.</li><li><code class="inl" dir="ltr">if (score &gt;= 90)</code> بيتفحص الأول، فمع 95 الشرط صح وبيطبع A، وباقي الفروع بتتخطى كلها.</li><li>مع 85 الشرط الأول غلط، فبينزل لـ <code class="inl" dir="ltr">else if (score &gt;= 80)</code>، والشرط صح، فبيطبع B.</li><li>مع 72 بينزل كمان للفرع التالت <code class="inl" dir="ltr">else if (score &gt;= 70)</code> فبيطبع C.</li><li>مع 40 كل الشروط غلط، فبيوصل لـ <code class="inl" dir="ltr">else</code> الأخير ويطبع Review needed.</li><li>والنتيجة أربع سطور: 95 تطلع A، و85 تطلع B، و72 تطلع C، و40 تطلع Review needed. لاحظ إن 85 بتطلع B مش C، لأن أول شرط صح بيفوز والباقي بيتخطى.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شائع: ليه 85 بتطلع B مش C؟ لأن السلسلة بتقف عند أول شرط صح، والترتيب من الأعلى للأقل.</li><li>سؤال الأقواس: لو شلت الأقواس من if، عبارة واحدة بس بتتبع الشرط، واللي بعدها بيتنفذ على طول. الإزاحة مش بتعرّف كتلة.</li></ul></div>
+<h2 class="sec">3. عبارات التكرار</h2>
+<div class="sec-en">Iteration statements</div><div class="sec-rule"></div>
+<div class="txt"><p>عبارات التكرار بتعيد كتلة من العبارات. <code class="inl" dir="ltr">while</code> و<code class="inl" dir="ltr">for</code> بيعيدوا طول ما الشرط المنطقي بيسمح بلفة تانية، و<code class="inl" dir="ltr">do</code> بيقيّم الشرط بعد تنفيذ الجسم، و<code class="inl" dir="ltr">foreach</code> بيعمل عملية لكل عنصر في متتالية زي المصفوفة أو المجموعة.</p>
+<p><code class="inl" dir="ltr">while</code> بيفحص الشرط الأول، فممكن الجسم يتنفذ صفر مرة. لازم الشرط يقدر يبقى غلط في يوم، ولازم تحدّث الحالة اللي الشرط بيعتمد عليها، وإلا الحلقة تبقى لا نهائية. وخد بالك إن <code class="inl" dir="ltr">&lt;</code> و<code class="inl" dir="ltr">&lt;=</code> مش زي بعض في الحدود.</p>
+<p><code class="inl" dir="ltr">do</code> بينفذ الجسم الأول وبعدين يفحص الشرط، فالرسالة بتظهر مرة على الأقل، زي حلقة كلمة السر اللي بتسأل وتقارن لحد ما تتطابق.</p>
+<p><code class="inl" dir="ltr">for</code> بيجمع التلاتة: التهيئة <code class="inl" dir="ltr">int y = 1</code> مرة واحدة، والشرط <code class="inl" dir="ltr">y &lt;= 10</code> في أول كل لفة، والزيادة <code class="inl" dir="ltr">y++</code> في آخر كل لفة، فالنتيجة 1 لـ 10. ولو غيّرت الزيادة لـ <code class="inl" dir="ltr">y += 3</code> تطلع 0 و3 و6 و9، واللي بعده 12 مش بيحقق الشرط.</p>
+<p><code class="inl" dir="ltr">foreach</code> بيمر على كل عنصر من غير فهرس، ومتغير الحلقة بياخد العنصر الحالي. ومن جوه بيعمل <code class="inl" dir="ltr">GetEnumerator</code> و<code class="inl" dir="ltr">MoveNext</code> و<code class="inl" dir="ltr">Current</code>. ومتغير foreach للقراية، فمينفعش تعدّل بيه قيمة العنصر الحالي.</p>
+<p>وللمصفوفة، المترجم يقدر يستخدم <code class="inl" dir="ltr">for</code> بفهرس على <code class="inl" dir="ltr">Length</code> بدل <code class="inl" dir="ltr">IEnumerable</code>، وده ممكن يكون أسرع شوية.</p>
+<p>اختار الأنسب للتعبير عن المنطق: <code class="inl" dir="ltr">while</code> لما العدد مش معروف، و<code class="inl" dir="ltr">do</code> لما الجسم لازم يتنفذ مرة على الأقل، و<code class="inl" dir="ltr">for</code> لما العداد وتقدّمه هما الفكرة، و<code class="inl" dir="ltr">foreach</code> لما تمر على كل عنصر.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: حلقة for ومكوّناتها التلاتة</div>
+<div class="pair"><div class="col"><pre class="code">for (int y = 1; y &lt;= 10; y++)
+{
+    Console.WriteLine(y);
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">for (int y = 1; y &lt;= 10; y++)</code> التهيئة <code class="inl" dir="ltr">int y = 1</code> بتنفذ مرة واحدة في البداية.</li><li>بعدها الشرط <code class="inl" dir="ltr">y &lt;= 10</code> بيتفحص، وطالما صح الجسم بيتنفذ، فبيطبع قيمة y.</li><li>في آخر كل لفة الزيادة <code class="inl" dir="ltr">y++</code> بتشتغل، فـ y بيزيد واحد.</li><li>الدورة بتتكرر: 1 تتنفذ وتطبع 1، وبعدها 2 لحد 10، وكل رقم في سطر لوحده.</li><li>لما y يوصل 11 الشرط <code class="inl" dir="ltr">y &lt;= 10</code> يبقى غلط، فالحلقة تقف من غير ما تطبع 11.</li><li>الناتج عشرة سطور من 1 لـ 10. ولو كان الشرط <code class="inl" dir="ltr">y &lt; 10</code> كان وقف عند 9، لأن الحدود بتفرق.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شبه مضمون: إيه ناتج <code class="inl wrap" dir="ltr">for (int y = 0; y &lt;= 10; y += 3)</code>؟ الإجابة 0 و3 و6 و9، لأن 12 مش بيحقق الشرط.</li><li>سؤال الفرق: <code class="inl" dir="ltr">while</code> ممكن يتنفذ صفر مرة، و<code class="inl" dir="ltr">do</code> بيتنفذ مرة على الأقل، و<code class="inl" dir="ltr">for</code> بيجمع التهيئة والشرط والزيادة في سطر.</li></ul></div>
+<h2 class="sec">4. تخزين قيم متعددة في مصفوفة</h2>
+<div class="sec-en">Storing multiple values in an array</div><div class="sec-rule"></div>
+<div class="txt"><p>المصفوفة بتخزن أكتر من قيمة من نفس النوع تحت اسم واحد، وحجمها ثابت وقت الحجز، والعناصر بتتقرا بالفهرس. وممكن تكون متتالية بسيطة أو شبكة مستطيلة أو مصفوفة جواها مصفوفات. استخدمها لما عدد العناصر مش هيتغير.</p>
+<p><code class="inl" dir="ltr">string[] names;</code> بتعرّف، و<code class="inl" dir="ltr">names = new string[4];</code> بتحجز أربع عناصر بفهارس 0 و1 و2 و3، و<code class="inl" dir="ltr">names.Length</code> بترجع عدد العناصر، وآخر فهرس صحيح هو <code class="inl" dir="ltr">Length - 1</code>.</p>
+<p>صيغة التهيئة <code class="inl wrap" dir="ltr">string[] names = { "Kate", "Jack", "Rebecca", "Tom" };</code> بتعرّف وتملأ في عبارة واحدة، وفي C# الحديثة ممكن تكتب <code class="inl wrap" dir="ltr">int[] numbers = [ 4, 7, 10, 13 ];</code>.</p>
+<p>الفهرس بره المدى بيرمي <code class="inl wrap" dir="ltr">System.IndexOutOfRangeException</code> وبيوقف البرنامج، فخليك جوه الحدود.</p>
+<p>المصفوفة ثنائية الأبعاد شبكة مستطيلة <code class="inl" dir="ltr">string[,] grid</code>، والفهرس بيتكتب <code class="inl" dir="ltr">grid[row, column</code>]، و<code class="inl" dir="ltr">GetLowerBound(0)</code> و<code class="inl" dir="ltr">GetUpperBound(0)</code> بيرجعوا أول وآخر فهرس للصفوف. و<code class="inl" dir="ltr">GetUpperBound</code> بترجع آخر فهرس مش الطول. والمرور عليها بحلقتين متداخلتين، الخارجية للصفوف والداخلية للأعمدة.</p>
+<p><code class="inl" dir="ltr">new string[3, 4</code>] بتحجز 3 صفوف و4 أعمدة، والحد الأعلى ليهم 2 و3. وأي مكان مش متعبّى في مصفوفة نصوص بيبقى <code class="inl" dir="ltr">null</code>.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: تعريف وتعبئة في عبارة واحدة</div>
+<div class="pair"><div class="col"><pre class="code">string[] names = { "Kate", "Jack", "Rebecca", "Tom" };
+
+for (int i = 0; i &lt; names.Length; i++)
+{
+    Console.WriteLine($"{names[i]} is at position {i}.");
+}
+
+int[] numbers = [ 4, 7, 10, 13 ];
+Console.WriteLine($"numbers.Length = {numbers.Length}");
+Console.WriteLine($"numbers[2]     = {numbers[2]}");</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Kate is at position 0.
+Jack is at position 1.
+Rebecca is at position 2.
+Tom is at position 3.
+numbers.Length = 4
+numbers[2]     = 10</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">string[] names = { "Kate", "Jack", "Rebecca", "Tom" };</code> عرّف مصفوفة نصوص وملأها بأربع قيم في سطر واحد.</li><li><code class="inl wrap" dir="ltr">for (int i = 0; i &lt; names.Length; i++)</code> بيمشي على الفهارس من 0 لحد <code class="inl" dir="ltr">Length - 1</code>، وده 3 هنا، عشان ميجيبش فهرس بره المدى.</li><li><code class="inl" dir="ltr">names[i</code>] بيجيب العنصر اللي فهرسه i، و<code class="inl" dir="ltr">i</code> نفسه بيتطبع كمكان، فالسطر الأول: Kate is at position 0.</li><li>الحلقة بتكرر على Jack في مكان 1، وRebecca في 2، وTom في 3.</li><li>بعدها <code class="inl wrap" dir="ltr">int[] numbers = [ 4, 7, 10, 13 ];</code> مصفوفة أرقام بالصيغة الأحدث، و<code class="inl" dir="ltr">numbers.Length</code> بيطبع 4.</li><li><code class="inl" dir="ltr">numbers[2</code>] بيطبع 10، لأن العد يبدأ من 0: العنصر الأول 4 مكانه 0، والتاني 7 مكانه 1، والتالت 10 مكانه 2.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: آخر فهرس صحيح في مصفوفة طولها 4 هو 3، لأن العد يبدأ من صفر، و<code class="inl" dir="ltr">Length</code> بترجع 4 مش 3.</li><li>سؤال الفهرس الغلط: الوصول لـ <code class="inl" dir="ltr">names[4</code>] بيرمي <code class="inl" dir="ltr">IndexOutOfRangeException</code>، والحلقة الصح شرطها <code class="inl" dir="ltr">i &lt; names.Length</code>.</li></ul></div>
+<h2 class="sec">5. التحويل بين الأنواع</h2>
+<div class="sec-en">Casting and converting between types</div><div class="sec-rule"></div>
+<div class="txt"><p>المدخلات بتيجي نص في الغالب، والبرنامج ساعات محتاج رقم أو تاريخ يعالجه. والحسابات ساعات تحتاج تحويل بين أنواع رقمية. والتحويل ممكن يكون تلقائي أو صريح، والطريقة اللي تختارها بتأثر على الدقة والتقريب والتجاوز ومعالجة الأخطاء.</p>
+<p>التحويل الضمني بيحصل لوحده لما اللغة تعتبره آمن، زي <code class="inl" dir="ltr">double b = a;</code> لما a من نوع int. والتحويل الصريح بتكتب النوع الهدف بين أقواس، وده معناه إنك قابل احتمال فقدان معلومات.</p>
+<p><code class="inl" dir="ltr">double c = 9.8;</code> وبعدها <code class="inl" dir="ltr">int d = (int)c;</code> بيطلع <code class="inl" dir="ltr">9</code>، لأن التحويل الصريح بيشيل الكسر ومش بيقرّب.</p>
+<p>التضييق (narrowing) زي <code class="inl" dir="ltr">long</code> لـ <code class="inl" dir="ltr">int</code> ممكن يرمي البتات العالية: <code class="inl" dir="ltr">long.MaxValue</code> لما تتحول لـ <code class="inl" dir="ltr">int</code> بتطلع <code class="inl" dir="ltr">-1</code>، و<code class="inl" dir="ltr">5_000_000_000</code> بتطلع <code class="inl" dir="ltr">705032704</code>. فمتعتمدش على إن التحويل الضيق بيحفظ القيمة.</p>
+<p><code class="inl" dir="ltr">Convert.ToInt32</code> بيقرّب مش بيشيل الكسر: <code class="inl" dir="ltr">9.8</code> بتطلع <code class="inl" dir="ltr">10</code>. والتقريب الافتراضي اسمه Banker's rounding أو التقريب للزوجي: <code class="inl" dir="ltr">9.49</code> تطلع <code class="inl" dir="ltr">9</code>، و<code class="inl" dir="ltr">9.5</code> تطلع <code class="inl" dir="ltr">10</code>، و<code class="inl" dir="ltr">10.5</code> تطلع <code class="inl" dir="ltr">10</code>، و<code class="inl" dir="ltr">11.5</code> تطلع <code class="inl" dir="ltr">12</code>، و<code class="inl" dir="ltr">-10.5</code> تطلع <code class="inl" dir="ltr">-10</code>. وConvert بيرمي استثناء لو القيمة بره المدى.</p>
+<p><code class="inl" dir="ltr">ToString</code> بتحوّل أي قيمة لنص، وكل الأنواع وارثة الميثود دي من <code class="inl" dir="ltr">System.Object</code>. والأرقام والقيم المنطقية ليهم نص واضح، و<code class="inl" dir="ltr">DateTime.ToString("D")</code> بتطلع تاريخ طويل زي Wednesday, June 4, 1980، وبعض الكائنات بترجع اسم النوع.</p>
+<p><code class="inl" dir="ltr">Parse</code> بتحوّل من نص لقيمة، وبترمي استثناء لو النص مش بالصيغة الصح، زي <code class="inl" dir="ltr">int.Parse("abc")</code> اللي بترمي FormatException. و<code class="inl" dir="ltr">TryParse</code> بترجع true أو false وبتطلّع القيمة من <code class="inl" dir="ltr">out</code>، فبتتجنب الاستثناء في المدخلات العادية.</p>
+<p>اختار الاستراتيجية: ضمني لما يكون آمن، وصريح لما تفهم الفقدان، و<code class="inl" dir="ltr">Convert</code> للتحويلات المدعومة، و<code class="inl" dir="ltr">ToString</code> للنص، و<code class="inl" dir="ltr">Parse</code> لما تكون واثق من الصحة، و<code class="inl" dir="ltr">TryParse</code> لما الخطأ احتمال عادي في إدخال المستخدم.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: التحويل الصريح مقابل Convert جنب بعض</div>
+<div class="pair"><div class="col"><pre class="code">double value = 9.8;
+
+Console.WriteLine($"(int)value        = {(int)value}");
+Console.WriteLine($"Convert.ToInt32   = {Convert.ToInt32(value)}");
+
+double big = 3_000_000_000.7;
+try
+{
+    int overflowed = Convert.ToInt32(big);
+    Console.WriteLine(overflowed);
+}
+catch (OverflowException ex)
+{
+    Console.WriteLine($"Convert threw: {ex.GetType()}");
+}
+
+Console.WriteLine($"cast of the same value = {(int)big}");</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">(int)value        = 9
+Convert.ToInt32   = 10
+Convert threw: System.OverflowException
+cast of the same value = -2147483648</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">double value = 9.8;</code> رقم عشري، والهدف نحوله لعدد صحيح.</li><li><code class="inl" dir="ltr">(int)value</code> بيطلع <code class="inl" dir="ltr">9</code>، لأن التحويل الصريح بيشيل الجزء العشري وخلاص، مش بيقرّب.</li><li><code class="inl" dir="ltr">Convert.ToInt32(value)</code> بيطلع <code class="inl" dir="ltr">10</code>، لأن Convert بيقرّب للأقرب، و<code class="inl" dir="ltr">9.8</code> أقرب لـ <code class="inl" dir="ltr">10</code>.</li><li><code class="inl wrap" dir="ltr">double big = 3_000_000_000.7;</code> أكبر من مدى <code class="inl" dir="ltr">int</code>، فـ <code class="inl" dir="ltr">Convert.ToInt32(big)</code> بيرمي <code class="inl" dir="ltr">System.OverflowException</code>، والكود بيمسكه ويطبع نوعه.</li><li>نفس القيمة بالتحويل الصريح <code class="inl" dir="ltr">(int)big</code> مش بترمي استثناء، بتطلّع <code class="inl" dir="ltr">-2147483648</code>، لأن البتات الزايدة اتقطعت.</li><li>الخلاصة: الاتنين مش بديل لبعض. التحويل الصريح بيقطع، وConvert بيقرّب وبيفحص المدى ويرمي استثناء.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: <code class="inl" dir="ltr">(int)9.8</code> بتطلع 9، و<code class="inl" dir="ltr">Convert.ToInt32(9.8)</code> بتطلع 10. الفرق بين القطع والتقريب.</li><li>سؤال التقريب: 10.5 بتطلع 10 و11.5 بتطلع 12، لأن القاعدة بتختار العدد الزوجي عند المنتصف.</li></ul></div>
+<h2 class="sec">6. معالجة الاستثناءات والتجاوز</h2>
+<div class="sec-en">Handling exceptions and overflow</div><div class="sec-rule"></div>
+<div class="txt"><p>الاستثناء إشارة فشل وقت التشغيل. ولما يترمي، التنفيذ الطبيعي بيتوقف، و<code class="inl" dir="ltr">try/catch</code> بيدي فرصة للتعامل مع الفشل. ولو محدش مسكه، الاستثناء بيطلع لفوق للمستدعي، ولو لسه محدش مسكه البرنامج بيطبع الاستثناء وبيوقف.</p>
+<p><code class="inl" dir="ltr">try</code> فيها العبارات اللي ممكن تفشل، و<code class="inl" dir="ltr">catch</code> بيتنفذ بس لو حصل استثناء جواها، وبعدها التنفيذ بيكمل من بعد الـ try/catch.</p>
+<p><code class="inl" dir="ltr">catch</code> فاضي بيسكت الاستثناء من غير تفسير، وممكن يخفي أخطاء ويسيب البرنامج في حالة غريبة. والقاعدة: امسك الاستثناء بس لما تفهم المشكلة وتقدر ترد عليها.</p>
+<p><code class="inl" dir="ltr">catch (Exception ex)</code> بيمسك أي استثناء، و<code class="inl" dir="ltr">ex.GetType()</code> بيقول نوعه، و<code class="inl" dir="ltr">ex.Message</code> بيقول وصفه.</p>
+<p>أنواع مختلفة ليها رسايل مختلفة: <code class="inl" dir="ltr">FormatException</code> لما النص مش صيغة رقم صح، و<code class="inl" dir="ltr">OverflowException</code> لما الرقم بره مدى النوع. والترتيب مهم: الخاص الأول ثم العام، وإلا المترجم بيقول إن الفرع المتأخر مش هيوصله.</p>
+<p>فلتر <code class="inl" dir="ltr">when</code> بيضيف شرط على المسك: <code class="inl wrap" dir="ltr">catch (FormatException) when (amount.Contains('$'))</code> بيتنفذ بس لو النص فيه علامة الدولار، وده بيسمح بردود مختلفة على نفس نوع الاستثناء.</p>
+<p>التجاوز: الجمع على <code class="inl" dir="ltr">int.MaxValue</code> في السياق غير المفحوص بيرجع للحد الأدنى <code class="inl" dir="ltr">-2147483648</code>، وفي <code class="inl" dir="ltr">checked</code> بيرمي <code class="inl" dir="ltr">OverflowException</code>.</p>
+<p>ممارسات كويسة: امنع الأخطاء المتوقعة بالتحقق قبلها، امسك اللي تقدر تتعامل معاه، استخدم أنواع محددة ورسايل مفهومة، ومتسيبش catch فاضي في كود حقيقي.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: فشلان مختلفان، رسالتان مختلفتان</div>
+<div class="pair"><div class="col"><pre class="code">Console.Write("What is your age? ");
+string input = Console.ReadLine();
+
+try
+{
+    int age = int.Parse(input);
+    Console.WriteLine($"You are {age} years old.");
+}
+catch (OverflowException)
+{
+    Console.WriteLine("The number is too large or small.");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Enter a valid number format.");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"{ex.GetType()} says {ex.Message}");
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">What is your age? Enter a valid number format.</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">Console.Write("What is your age? ");</code> بيسأل، و<code class="inl" dir="ltr">Console.ReadLine()</code> بيقرا اللي المستخدم كتبه كنص.</li><li><code class="inl" dir="ltr">int.Parse(input)</code> جوه الـ <code class="inl" dir="ltr">try</code> بيحول النص لرقم، ولو نجح بيطبع العمر.</li><li>لو النص مش رقم خالص، <code class="inl" dir="ltr">int.Parse</code> بترمي <code class="inl" dir="ltr">FormatException</code>، فالتنفيذ بينط على المسك المطابق.</li><li><code class="inl" dir="ltr">catch (OverflowException)</code> مكتوب الأول، لأنه الأخص، لكنه مش هيتنفذ هنا لأن الخطأ مش تجاوز.</li><li><code class="inl" dir="ltr">catch (FormatException)</code> هو اللي اشتغل وطبع Enter a valid number format.</li><li>لو النص كان رقم كبير بره مدى int، كان الأول هو اللي اشتغل وطبع The number is too large or small، والفرق بين النوعين هو الفرق بين صيغة غلط ورقم بره المدى.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إيه الفرق بين FormatException وOverflowException؟ الأول صيغة غلط زي abc، والتاني رقم صح بس بره مدى النوع.</li><li>سؤال الترتيب: الخاص قبل العام، لأن catch العام لو جه الأول الفرع الخاص مش هيوصله. والفلتر when بيضيف شرط على نفس النوع.</li></ul></div>
+<h2 class="sec">شكل الامتحان</h2><div class="sec-en">Exam shapes</div><div class="sec-rule"></div>
+<div class="txt"><p>التمارين دي على نفس نمط اللي في أوراق الكويز: توقّع الناتج، واكتشف الغلط، واقرا الكود.</p></div>
+<div class="exam">
+<div class="k">توقّع الناتج</div><div class="q">إيه قيمة كل متغير في السطرين دول؟</div>
+<pre class="code">int whole = 11 / 3;
+double fractional = 11.0 / 3;</pre>
+<div class="a"><b>الإجابة:</b> <code class="inl" dir="ltr">whole</code> = 3، لأن القسمة بين عددين صحيحين بترمي الكسر. و<code class="inl" dir="ltr">fractional</code> = 3.6666666666666665، لأن أحد المُعامِلين عشري فالقسمة بتحتفظ بالكسر.</div></div>
+<div class="exam">
+<div class="k">اكتشف الغلط</div><div class="q">الكود ده بيطبع LogSuccess حتى لو isValid بـ false. ليه؟</div>
+<pre class="code">if (isValid)
+    Save();
+LogSuccess();</pre>
+<div class="a"><b>الإجابة:</b> من غير أقواس، عبارة واحدة بس هي اللي بتتبع <code class="inl" dir="ltr">if</code>. الإزاحة مش بتعرّف كتلة في C#، فـ <code class="inl" dir="ltr">LogSuccess()</code> بيتنفذ على طول. الحل: حط الأقواس حول العبارتين.</div></div>
+<div class="exam">
+<div class="k">قراءة كود</div><div class="q">إيه الفرق بين السطرين دول لنفس القيمة 9.8؟</div>
+<pre class="code">int a = (int)9.8;
+int b = Convert.ToInt32(9.8);</pre>
+<div class="a"><b>الإجابة:</b> <code class="inl" dir="ltr">a</code> = 9، لأن التحويل الصريح بيشيل الكسر. و<code class="inl" dir="ltr">b</code> = 10، لأن Convert بيقرّب للأقرب. وConvert بيرمي OverflowException لو القيمة بره المدى، لكن التحويل الصريح بيقطع البتات.</div></div>
+<h2 class="sec">تمارين للطلبة</h2><div class="sec-en">Practice</div><div class="sec-rule"></div>
+<div class="prac"><div class="q">1. إيه ناتج الحلقة دي؟</div>
+<pre class="code">for (int i = 0; i &lt;= 10; i += 3)
+{
+    Console.WriteLine(i);
+}</pre>
+</div>
+<div class="prac"><div class="q">2. اكتب حلقة تطبع الأرقام الزوجية من 1 لـ 20.</div>
+</div>
+<div class="prac"><div class="q">3. مصفوفة فيها أربع أسماء. اطبع كل اسم ومكانه في المصفوفة.</div>
+<pre class="code">string[] names = { "Kate", "Jack", "Rebecca", "Tom" };</pre>
+</div>
+<div class="prac"><div class="q">4. اقرا رقم من المستخدم واطبعه، ولو المدخل مش رقم اطبع رسالة بدل ما البرنامج يقع.</div>
+</div>
+<div class="ansbox"><div class="at">الإجابات</div><ol><li>0 و3 و6 و9. الزيادة 3 والشرط <code class="inl" dir="ltr">i &lt;= 10</code>، فاللي بعده 12 مش بيحقق الشرط فالحلقة بتقف.</li><li><code class="inl wrap" dir="ltr">for (int i = 2; i &lt;= 20; i += 2) { Console.WriteLine(i); }</code>، أو حلقة من 1 لـ 20 مع <code class="inl" dir="ltr">if (i % 2 == 0)</code> جواها.</li><li><code class="inl wrap" dir="ltr">for (int i = 0; i &lt; names.Length; i++) { Console.WriteLine($"{names[i]} is at position {i}."); }</code>، والشرط <code class="inl" dir="ltr">i &lt; names.Length</code> عشان متجيبش فهرس بره المدى.</li><li><code class="inl wrap" dir="ltr">if (int.TryParse(Console.ReadLine(), out int n)) { Console.WriteLine(n); } else { Console.WriteLine("Not a number"); }</code>، وTryParse بترجع true أو false من غير استثناء.</li></ol></div>
+<footer>كل مثال هنا من ملف المحاضرة نفسه، والناتج تحته ناتج تشغيله الحقيقي.</footer>
+</div></body></html>
