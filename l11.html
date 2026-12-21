@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضرة 11 · C#: الدوال والكائنات</title>
+<style>
+:root{--navy:#0f4c81;--ink:#1b2027;--muted:#77808b;--line:#e2e8ee;--bg:#f7f9fb;--hint:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.9;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 70px}
+header.top{background:var(--navy);color:#fff;padding:24px 24px 20px;margin-bottom:22px}
+header.top .in{max-width:1120px;margin:0 auto}
+header.top .c{font-size:12px;color:#c7dbee;letter-spacing:.3px}
+header.top h1{margin:6px 0 2px;font-size:27px}
+header.top .m{font-size:13px;color:#cfe1f1}
+h2.sec{font-size:20px;color:var(--navy);margin:38px 0 4px;line-height:1.5}
+.sec-en{font-family:'DejaVu Sans',sans-serif;font-size:12px;color:var(--muted);direction:ltr;
+  text-align:right;margin:0 0 10px}
+.sec-rule{height:2px;background:var(--navy);margin:0 0 16px}
+.txt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.txt p{margin:0 0 12px;font-size:16.5px}
+.txt p:last-child{margin-bottom:0}
+.txt ul{margin:0 0 12px;padding-inline-start:22px;font-size:16.5px}
+.txt li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15.5px}
+th{background:var(--navy);color:#fff;padding:8px 12px;text-align:right;font-weight:700}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.ex .h{font-weight:700;color:var(--navy);font-size:16px;margin-bottom:12px}
+.ex .h .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:11px;
+  padding:1px 7px;margin-left:8px;vertical-align:2px}
+.pair{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.col{min-width:0}
+pre.code{margin:0;padding:12px 14px;background:#f6f8fa;border:1px solid #e3e8ed;
+  border-right:3px solid var(--navy);border-radius:6px;font-family:'DejaVu Sans Mono',monospace;
+  font-size:13px;line-height:1.65;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab{font-size:11.5px;color:var(--muted);margin:0 0 6px}
+img.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+pre.out{margin:0;padding:12px 14px;background:#f7f9fb;border:1px solid #dde4ea;border-radius:6px;
+  font-family:'DejaVu Sans Mono',monospace;font-size:13px;line-height:1.65;direction:ltr;
+  text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.out .in{color:var(--navy);font-weight:700}
+pre.out .err{color:#a8261d}
+pre.out .cmd{color:#8a939d}
+.steps{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.steps .st{font-size:13px;color:var(--navy);font-weight:700;margin:0 0 8px}
+.steps ol{margin:0;padding-inline-start:26px;font-size:16px;line-height:1.95}
+.steps li{margin:0 0 7px}
+.hint{background:var(--hint);border:1px solid #f0d24b;border-radius:10px;padding:12px 16px;margin:0 0 20px}
+.hint .ht{font-size:12.5px;font-weight:700;color:#7a5a00;margin:0 0 6px;letter-spacing:.2px}
+.hint ul{margin:0;padding-inline-start:20px;font-size:15.5px;line-height:1.85}
+.hint li{margin:0 0 5px}
+.exam{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.exam .k{display:inline-block;background:#eef4fa;color:var(--navy);border-radius:6px;font-size:12px;
+  padding:2px 9px;margin-bottom:8px}
+.exam .q{font-weight:700;font-size:16px;margin:0 0 10px}
+.exam .a{margin:10px 0 0;font-size:15.5px}
+.exam .a b{color:var(--navy)}
+.ansbox{background:#f2f7f3;border:1px solid #cfe3d5;border-radius:12px;padding:16px 20px;margin:10px 0 0}
+.ansbox .at{font-size:13px;font-weight:700;color:#2c6b45;margin:0 0 8px}
+.ansbox ol{margin:0;padding-inline-start:22px;font-size:15.5px}
+.prac{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 14px}
+.prac .q{font-weight:700;margin:0 0 8px}
+code.inl{font-family:'DejaVu Sans Mono',monospace;font-size:13px;background:#f1f4f7;
+  border:1px solid #dde3e9;border-radius:3px;padding:0 3px;direction:ltr;unicode-bidi:isolate;
+  white-space:nowrap}
+code.inl.wrap{white-space:normal;overflow-wrap:anywhere;text-align:left}
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:1000px){.pair{grid-template-columns:1fr;gap:12px}}
+</style></head><body>
+<header class="top"><div class="in">
+<div class="c">Advanced Applications Programming</div>
+<h1>محاضرة 11 · C#: الدوال والكائنات</h1>
+<div class="m">الشرح من ملف المحاضرة، والأمثلة اللي فيه، وناتجها الحقيقي</div>
+</div></header><div class="wrap">
+<h2 class="sec">1. لماذا نستخدم الدوال</h2>
+<div class="sec-en">Why methods</div><div class="sec-rule"></div>
+<div class="txt"><p>الدالة (method) كتلة كود ليها اسم، وبتنفذ مهمة، وبتتستخدم أكتر من مرة.</p>
+<ul><li>الدوال بتقسّم المشكلة الكبيرة لعمليات صغيرة مفهومة.</li><li>وبتقلل الكود المكرر، وبتخلي البرنامج أسهل في الاختبار والصيانة.</li><li>والدالة اللي بتتعرّف جوه كلاس بتتسمى عضو (member method).</li></ul>
+<p>في المثال، قاعدة حساب الضريبة مكتوبة مرة واحدة في <code class="inl" dir="ltr">CalculateTax</code>، وبتتنادى مرتين بقيمتين مختلفتين، فالنتيجة 15.00 و30.00 من غير ما نكرر المعادلة.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: قاعدة ضريبية واحدة، استدعاءان</div>
+<div class="pair"><div class="col"><pre class="code">// Reuse one calculation
+static decimal CalculateTax(decimal price)
+{
+    return price * 0.15M;
+}
+
+decimal tax1 = CalculateTax(100);
+decimal tax2 = CalculateTax(200);
+
+Console.WriteLine(tax1);
+Console.WriteLine(tax2);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">15.00
+30.00</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">static decimal CalculateTax(decimal price)</code> تعريف دالة اسمها CalculateTax، بتاخد معامل واحد من نوع decimal، وبترجع decimal.</li><li><code class="inl" dir="ltr">return price * 0.15M;</code> بيتحسب 15% من السعر ويرجع الناتج للمستدعي، والـ <code class="inl" dir="ltr">M</code> بتقول إن الرقم decimal مش double.</li><li><code class="inl wrap" dir="ltr">decimal tax1 = CalculateTax(100);</code> بينادي الدالة بـ 100، فالضريبة تطلع 15.00 واتخزنت في tax1.</li><li><code class="inl wrap" dir="ltr">decimal tax2 = CalculateTax(200);</code> نفس الدالة بـ 200، فتطلع 30.00، من غير ما نكتب المعادلة تاني.</li><li><code class="inl" dir="ltr">Console.WriteLine(tax1);</code> بيطبع <code class="inl" dir="ltr">15</code>.00، واللي بعده بيطبع <code class="inl" dir="ltr">30</code>.00.</li><li>الفايدة: لو نسبة الضريبة اتغيرت، بتتعدل في مكان واحد بس، وكل الاستدعاءات بتتأثر مع بعض.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: «إيه فايدة الدوال؟» إعادة الاستخدام، تقليل التكرار، تقسيم المشكلة، وسهولة الاختبار والصيانة.</li><li>لو السؤال عن <code class="inl" dir="ltr">static</code>: معناها الدالة بتخص النوع نفسه مش كائن معين.</li></ul></div>
+<h2 class="sec">2. تعريف الدالة واستدعاؤها</h2>
+<div class="sec-en">Declaring and calling a method</div><div class="sec-rule"></div>
+<div class="txt"><p>تعريف الدالة بيتكون من نوع الإرجاع، والاسم، وقائمة المعاملات. وجسم الدالة فيه التعليمات اللي بتتنفذ.</p>
+<p>بتستدعي الدالة بكتابة اسمها وتمرير الوسائط المطلوبة.</p>
+<p><code class="inl" dir="ltr">static</code> معناها إن الدالة بتخص النوع نفسه، مش كائن معين.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: نوع الإرجاع وقائمة المعاملات</div>
+<div class="pair"><div class="col"><pre class="code">static double CalculateArea(double width, double height)
+{
+    return width * height;
+}
+
+double area = CalculateArea(5, 4);
+Console.WriteLine(area);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">20</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">static double CalculateArea(double width, double height)</code> نوع الإرجاع <code class="inl" dir="ltr">double</code>، والاسم <code class="inl" dir="ltr">CalculateArea</code>، والمعاملات <code class="inl" dir="ltr">width</code> و<code class="inl" dir="ltr">height</code>.</li><li><code class="inl" dir="ltr">return width * height;</code> بيحسب المساحة ويرجعها.</li><li><code class="inl wrap" dir="ltr">double area = CalculateArea(5, 4);</code> الوسيط 5 بيروح لـ width و4 لـ height بالترتيب.</li><li>الدالة بترجع 20، فبتتخزن في المتغير area.</li><li><code class="inl" dir="ltr">Console.WriteLine(area);</code> بيطبع <code class="inl" dir="ltr">20</code>.</li><li>لو الدالة غير <code class="inl" dir="ltr">void</code>، كل مسار فيها لازم يرجّع قيمة متوافقة مع نوع الإرجاع، وإلا المترجم يرفض.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: «إيه مكوّنات تعريف الدالة؟» نوع الإرجاع، الاسم، قائمة المعاملات، والجسم.</li><li>لو السؤال عن الترتيب: الوسائط بتتطابق مع المعاملات بالترتيب، فأول قيمة تروح لأول معامل.</li></ul></div>
+<h2 class="sec">3. دوال void ودوال تُرجع قيمة</h2>
+<div class="sec-en">void methods and value-returning methods</div><div class="sec-rule"></div>
+<div class="txt"><p>استخدم <code class="inl" dir="ltr">void</code> لما الدالة بتنفذ فعل ومش بترجع نتيجة. والدالة اللي بترجع قيمة بتحدد نوع النتيجة اللي بترجعها.</p>
+<p><code class="inl" dir="ltr">return</code> بيبعت النتيجة للمستدعي وبيوقف التنفيذ في المسار ده.</p>
+<p>وكل مسار ممكن الوصول له في دالة مش void لازم يرجّع قيمة متوافقة.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: دالة void ودالة تُرجع قيمة</div>
+<div class="pair"><div class="col"><pre class="code">static void DisplayWelcome()
+{
+    Console.WriteLine("Welcome!");
+}
+
+static double Square(double number)
+{
+    return number * number;
+}
+
+DisplayWelcome();
+double result = Square(4);
+Console.WriteLine(result);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Welcome!
+16</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">static void DisplayWelcome()</code> دالة void، شغلها إنها تطبع رسالة وخلاص، ومفيش عندها return بقيمة.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine("Welcome!");</code> جوه جسمها، فلما تتنادى بتطبع Welcome!.</li><li><code class="inl wrap" dir="ltr">static double Square(double number)</code> دالة بترجع <code class="inl" dir="ltr">double</code>، وبتحسب مربع الرقم.</li><li><code class="inl" dir="ltr">return number * number;</code> بيرجع 16 لما تديلها 4.</li><li><code class="inl" dir="ltr">DisplayWelcome();</code> نداء لوحده، والناتج Welcome! في سطر.</li><li><code class="inl" dir="ltr">double result = Square(4);</code> النداء ده بيرجع قيمة، فبتتخزن في result، و<code class="inl" dir="ltr">Console.WriteLine(result);</code> بيطبع <code class="inl" dir="ltr">16</code>.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شائع: امتى نستخدم void؟ لما الدالة بتعمل فعل ومش محتاجين منها قيمة ترجع.</li><li>لو السؤال عن return في دالة void: ممكن تكتب <code class="inl" dir="ltr">return;</code> لوحدها عشان تخرج، لكن من غير قيمة.</li></ul></div>
+<h2 class="sec">4. المعاملات والوسائط</h2>
+<div class="sec-en">Parameters and arguments</div><div class="sec-rule"></div>
+<div class="txt"><p>المعامل (parameter) متغير مكتوب في توقيع الدالة، والوسيط (argument) القيمة الفعلية اللي بتتمرر وقت النداء.</p>
+<p>الدالة بتستخدم معاملاتها عشان تشتغل على القيم اللي جاية من المستدعي.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: المعاملات تستقبل والوسائط تتمرر</div>
+<div class="pair"><div class="col"><pre class="code">static void DisplayStudent(string name, int age)
+{
+    Console.WriteLine($"{name}, {age}");
+}
+
+DisplayStudent("Sara", 21);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara, 21</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">static void DisplayStudent(string name, int age)</code> معاملين: نص وعدد صحيح.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine($"{name}, {age}");</code> بيطبع القيمتين بينهم فاصلة.</li><li><code class="inl" dir="ltr">DisplayStudent("Sara", 21);</code> الوسيط الأول <code class="inl" dir="ltr">"Sara"</code> بيروح لـ name، والتاني <code class="inl" dir="ltr">21</code> بيروح لـ age.</li><li>الناتج سطر واحد: Sara, 21.</li><li>لو عكست الترتيب أو غيّرت النوع، الترجمة تفشل، لأن الترتيب والأنواع جزء من التوقيع.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إيه الفرق بين parameter وargument؟ المعامل في تعريف الدالة، والوسيط القيمة وقت النداء.</li><li>لو السؤال عن الخطأ: تمرير نص لمكان int مش هيترجم، لأن الأنواع لازم تتوافق.</li></ul></div>
+<h2 class="sec">5. الوسائط الموضعية والمسمّاة والاختيارية</h2>
+<div class="sec-en">Positional, named and optional arguments</div><div class="sec-rule"></div>
+<div class="txt"><ul><li>الموضعية (positional): القيم بتتطابق بالترتيب.</li><li>المسمّاة (named): بتكتب اسم المعامل، وده بيوضح الكود وبيسمح بتغيير الترتيب.</li><li>الاختيارية (optional): المعامل ليه قيمة افتراضية بتتستخدم لو الوسيط اتحذف.</li></ul>
+<p>الوسائط المسمّاة بتقدر تتخطى المعاملات الاختيارية اللي قبلها، زي <code class="inl wrap" dir="ltr">DisplayInfo(102, isActive: false);</code>.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: أربعة استدعاءات لدالة واحدة</div>
+<div class="pair"><div class="col"><pre class="code">static void DisplayInfo(
+    int id, string name = "Unknown",
+    bool isActive = true)
+{
+    Console.WriteLine($"{id}, {name}, {isActive}");
+}
+
+DisplayInfo(101, "Sara");
+DisplayInfo(102, isActive: false);
+DisplayInfo(id: 103, name: "Mona");
+DisplayInfo(105, isActive: false);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">101, Sara, True
+102, Unknown, False
+103, Mona, True
+105, Unknown, False</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">DisplayInfo(int id, string name = "Unknown", bool isActive = true)</code> معامل مطلوب واتنين اختياريين بقيم افتراضية.</li><li><code class="inl" dir="ltr">DisplayInfo(101, "Sara");</code> موضعي: id بقى 101 وname بقى Sara، وisActive خد القيمة الافتراضية true، فطبع <code class="inl" dir="ltr">101, Sara, True</code>.</li><li><code class="inl wrap" dir="ltr">DisplayInfo(102, isActive: false);</code> مسمّى: id بقى 102، وname اتخطى وخد Unknown، وisActive بقى false، فطبع <code class="inl" dir="ltr">102, Unknown, False</code>.</li><li><code class="inl wrap" dir="ltr">DisplayInfo(id: 103, name: "Mona");</code> مسمّى بالكامل، فطبع <code class="inl" dir="ltr">103, Mona, True</code>، وisActive فضل على الافتراضي.</li><li><code class="inl wrap" dir="ltr">DisplayInfo(105, isActive: false);</code> موضعي ومسمّى مع بعض، فطبع <code class="inl" dir="ltr">105, Unknown, False</code>.</li><li>القاعدة: الاختياري بياخد قيمته الافتراضية لو محددتش، والمسمّى بيسمحلك تختار معامل معين وتسيب اللي قبله.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال شائع: امتى نستخدم الوسيط المسمّى؟ لما الدالة ليها معاملات كتير أو اختيارية، ولما تحب توضّح مقصودك.</li><li>لو السؤال عن الاختياري: لازم ييجي بعد المعاملات المطلوبة، والقيمة الافتراضية بتتحدد في تعريف الدالة.</li></ul></div>
+<h2 class="sec">6. مُعدِّلات تمرير المعاملات: ref و out و in</h2>
+<div class="sec-en">Parameter-passing modifiers: ref, out, in</div><div class="sec-rule"></div>
+<div class="txt"><ul><li>الافتراضي (بالقيمة): الدالة بتاخد نسخة، وإعادة الإسناد جواها مش بتأثر على متغير المستدعي.</li><li><code class="inl" dir="ltr">ref</code>: تمرير بالمرجع، ولازم المتغير يكون متهيئ قبل النداء.</li><li><code class="inl" dir="ltr">out</code>: الدالة لازم تحط فيه قيمة قبل ما ترجع، والمستدعي مش لازم يهيئه.</li><li><code class="inl" dir="ltr">in</code>: تمرير بالمرجع للقراية بس، والدالة مش مسموح لها تعيد الإسناد.</li></ul>
+<p>كل من <code class="inl" dir="ltr">ref</code> و<code class="inl" dir="ltr">out</code> بيكتب في متغير المستدعي، فالفرق بينهم في مين المسؤول عن التهيئة.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: كل من ref و out يكتبان عند المستدعي</div>
+<div class="pair"><div class="col"><pre class="code">static void Update(ref int x, out int y)
+{
+    x = x + 1;
+    y = 100;
+}
+
+static void Show(in int value)
+{
+    Console.WriteLine(value);
+}
+
+int a = 10;
+Update(ref a, out int b);
+Console.WriteLine($"a = {a}, b = {b}");
+Show(in a);</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">a = 11, b = 100
+11</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">Update(ref int x, out int y)</code> بتاخد معامل بالمرجع ومعامل out.</li><li><code class="inl" dir="ltr">x = x + 1;</code> بيعدّل المتغير الأصلي عند المستدعي، لأن التمرير بالمرجع.</li><li><code class="inl" dir="ltr">y = 100;</code> بيدي قيمة للمعامل out، وده مطلوب قبل ما الدالة ترجع.</li><li><code class="inl" dir="ltr">int a = 10;</code> متغير متهيئ، و<code class="inl" dir="ltr">Update(ref a, out int b);</code> بيمرر a بالمرجع وb كـ out من غير تهيئة.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine($"a = {a}, b = {b}");</code> بيطبع <code class="inl" dir="ltr">a = 11</code> و<code class="inl" dir="ltr">b = 100</code>، لأن الاتنين اتكتبوا من جوه الدالة.</li><li><code class="inl" dir="ltr">Show(in a);</code> بتمرر a للقراية بس، فالدالة تقدر تطبعه (طبع 11) لكن مش تقدر تغيّره.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: الفرق بين ref و out؟ ref لازم يكون متهيئ قبل النداء، وout الدالة لازم تحط فيه قيمة قبل الرجوع.</li><li>لو السؤال عن in: تمرير بالمرجع للقراية، ومينفعش تعيد إسناد المعامل جوه الدالة.</li></ul></div>
+<h2 class="sec">7. params: عدد متغيّر من الوسائط</h2>
+<div class="sec-en">params: a variable number of arguments</div><div class="sec-rule"></div>
+<div class="txt"><p><code class="inl" dir="ltr">params</code> بتسمح للدالة تستقبل عدد متغيّر من الوسائط، والقيم بتوصل جواها كمصفوفة.</p>
+<p>معامل <code class="inl" dir="ltr">params</code> لازم يكون آخر معامل في التعريف. استخدمه لما عدد القيم مش ثابت.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: Sum بأي عدد، حتى بدون وسائط</div>
+<div class="pair"><div class="col"><pre class="code">static int Sum(params int[] numbers)
+{
+    int total = 0;
+    foreach (int n in numbers)
+        total += n;
+    return total;
+}
+
+Console.WriteLine(Sum(10, 20));
+Console.WriteLine(Sum(1, 2, 3, 4));
+Console.WriteLine(Sum());</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">30
+10
+0</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">static int Sum(params int[] numbers)</code> معامل واحد من نوع مصفوفة، والكلمة <code class="inl" dir="ltr">params</code> بتخلي النداء يمرر قيم متفرقة.</li><li><code class="inl" dir="ltr">int total = 0;</code> بداية المجموع صفر.</li><li><code class="inl wrap" dir="ltr">foreach (int n in numbers) total += n;</code> بيمر على كل قيمة ويجمعها في total.</li><li><code class="inl" dir="ltr">return total;</code> بيرجع المجموع للمستدعي.</li><li><code class="inl" dir="ltr">Sum(10, 20)</code> بتطلع 30، و<code class="inl" dir="ltr">Sum(1, 2, 3, 4)</code> بتطلع 10، والاتنين بيتعاملوا كمصفوفة جوه الدالة.</li><li><code class="inl" dir="ltr">Sum()</code> من غير أي وسيط بتطلع 0، لأن المصفوفة تبقى فاضية والحلقة مش بتتنفذ ولا مرة.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: شرط params؟ لازم يكون آخر معامل، ومينفعش يكون فيه أكتر من params واحد.</li><li>لو السؤال عن النداء الفاضي: <code class="inl" dir="ltr">Sum()</code> شغالة وبترجع 0، لأن المصفوفة بتوصل فاضية.</li></ul></div>
+<h2 class="sec">8. من الدوال إلى البرمجة الكائنية</h2>
+<div class="sec-en">From methods to object-oriented programming</div><div class="sec-rule"></div>
+<div class="txt"><p>البرمجة الكائنية (OOP) بتنظّم البرنامج حوالين الكائنات. والكائن بيجمع الحالة (البيانات) والسلوك (العمليات) في حاجة واحدة.</p>
+<p>والكلاس بيحدد الأعضاء اللي الكائنات بتاعته ممكن تكون عليها.</p>
+<p>مثال: كائن BankAccount بيحفظ صاحب الحساب والرصيد، وبيعمل عمليات إيداع وسحب.</p></div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه اللي بيميز الكائن؟ إنه بيجمع بيانات وسلوك مع بعض.</li><li>لو السؤال عن الكلاس: الكلاس تعريف للنوع، والكائن حالة فعلية منه بتتعمل وقت التشغيل.</li></ul></div>
+<h2 class="sec">9. الأصناف والكائنات</h2>
+<div class="sec-en">Classes and objects</div><div class="sec-rule"></div>
+<div class="txt"><p>الكلاس تعريف للنوع أو مخطط (blueprint)، والكائن (object) حالة من الكلاس بتتعمل وقت التشغيل.</p>
+<p>ممكن نعمل كائنات كتير من نفس الكلاس، وكل كائن ليه بياناته الخاصة، وكلهم بيشتركوا في تعريف الكلاس.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: صنف واحد وكائنان وحالتان منفصلتان</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    public string Name;
+    public int Age;
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}, {Age}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s1 = new();
+        Student s2 = new();
+
+        s1.Name = "Sara"; s1.Age = 20;
+        s2.Name = "Mona"; s2.Age = 22;
+
+        s1.Display();
+        s2.Display();
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara, 20
+Mona, 22</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">public class Student</code> عرّف كلاس فيه حقلين <code class="inl" dir="ltr">Name</code> و<code class="inl" dir="ltr">Age</code>، ودالة <code class="inl" dir="ltr">Display</code> بتطبعهم.</li><li><code class="inl" dir="ltr">Student s1 = new();</code> و<code class="inl" dir="ltr">Student s2 = new();</code> عمل كائنين من نفس الكلاس، وكل واحد ليه نسخته من الحقول.</li><li><code class="inl wrap" dir="ltr">s1.Name = "Sara"; s1.Age = 20;</code> بيحط بيانات الكائن الأول بس.</li><li><code class="inl wrap" dir="ltr">s2.Name = "Mona"; s2.Age = 22;</code> بيانات الكائن التاني، ومفيش أي تعارض بينهم.</li><li><code class="inl" dir="ltr">s1.Display();</code> بيطبع <code class="inl" dir="ltr">Sara, 20</code>، و<code class="inl" dir="ltr">s2.Display();</code> بيطبع <code class="inl" dir="ltr">Mona, 22</code>.</li><li>النقطة المهمة: التعريف واحد، لكن الحالة لكل كائن لوحده، لأن الحقول دي حقول نسخة (instance fields).</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: الفرق بين class وobject؟ الكلاس تعريف، والكائن حالة منه وقت التشغيل.</li><li>لو السؤال: لو غيرت بيانات s1 هل تتغير s2؟ لأ، لأن كل كائن ليه نسخته من حقول النسخة.</li></ul></div>
+<h2 class="sec">10. الحقول: أين يحفظ الكائن بياناته</h2>
+<div class="sec-en">Fields: where objects store data</div><div class="sec-rule"></div>
+<div class="txt"><p>الحقل (field) متغير بيتعرّف على طول جوه الكلاس. وحقول النسخة (instance fields) بتحفظ بيانات كل كائن على حدة.</p>
+<p>الحقول بتتعرّف <code class="inl" dir="ltr">private</code> في الغالب لما يكون مطلوب التحكم في الوصول، وأنواعها الشائعة <code class="inl" dir="ltr">int</code> و<code class="inl" dir="ltr">decimal</code> و<code class="inl" dir="ltr">bool</code> و<code class="inl" dir="ltr">string</code> والمصفوفات.</p>
+<p>الحقل الساكن (static field) بيخص النوع نفسه ومشترك بين كل كائناته، وبتوصله باسم النوع مش باسم الكائن. استخدمه للمعلومات العامة زي نسبة فايدة أو عدّاد كائنات.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: حقل ساكن واحد يتشاركه كائنان</div>
+<div class="pair"><div class="col"><pre class="code">public class BankAccount
+{
+    public string AccountName;
+    public decimal Balance;
+    public static decimal InterestRate;
+}
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount.InterestRate = 0.012M;
+
+        BankAccount a1 = new() { AccountName = "Sara", Balance = 2000 };
+        BankAccount a2 = new() { AccountName = "Mona", Balance = 5000 };
+
+        Console.WriteLine($"{a1.AccountName}: {a1.Balance * BankAccount.InterestRate}");
+        Console.WriteLine($"{a2.AccountName}: {a2.Balance * BankAccount.InterestRate}");
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara: 24.000
+Mona: 60.000</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">public static decimal InterestRate;</code> حقل ساكن، واحد بس للكلاس كله.</li><li><code class="inl wrap" dir="ltr">BankAccount.InterestRate = 0.012M;</code> بيتحدد عن طريق اسم الكلاس، مش عن طريق كائن.</li><li><code class="inl wrap" dir="ltr">BankAccount a1 = new() { AccountName = "Sara", Balance = 2000 };</code> كائن أول بمهيئ كائن.</li><li><code class="inl wrap" dir="ltr">BankAccount a2 = new() { AccountName = "Mona", Balance = 5000 };</code> كائن تاني، وليه رصيده لوحده.</li><li><code class="inl wrap" dir="ltr">a1.Balance * BankAccount.InterestRate</code> بتحسب 2000 في 0.012 فتطلع 24.000، والتانية 5000 في 0.012 فتطلع 60.000.</li><li>الحقل الساكن اتقرا من نفس المكان للاتنين، لكن الرصيد لكل كائن لوحده، وده الفرق بين الساكن وحقل النسخة.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: الفرق بين instance field وstatic field؟ الأول لكل كائن نسخة، والتاني واحد مشترك وبيتوصله باسم النوع.</li><li>لو السؤال: لو غيّرت InterestRate، مين بيتأثر؟ كل الكائنات، لأنه مشترك.</li></ul></div>
+<h2 class="sec">11. إنشاء الكائنات بـ new</h2>
+<div class="sec-en">Creating objects with new</div><div class="sec-rule"></div>
+<div class="txt"><p>الإنشاء (instantiation) هو عملية عمل كائن من كلاس. و<code class="inl" dir="ltr">new</code> بتنشئ نسخة وتهيئها.</p>
+<p>متغير من نوع كلاس بيخزن مرجع (reference) للكائن. والوصول للأعضاء العامة بيتم بالنقطة.</p>
+<p>الصيغة المختصرة <code class="inl" dir="ltr">new()</code> بتستغنى عن اسم النوع لما النوع الهدف واضح.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: طريقتان للإنشاء، وماذا يحمل الكائن الجديد</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    public string Name;
+    public int Age;
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}, {Age}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student student1 = new Student();
+        Student student2 = new();
+
+        student1.Name = "Sara";
+        student1.Age = 20;
+        student1.Display();
+
+        Console.WriteLine(student2.Name ?? "(Name is still null)");
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara, 20
+(Name is still null)</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">Student student1 = new Student();</code> إنشاء بالشكل الكامل، و<code class="inl" dir="ltr">Student student2 = new();</code> بالصيغة المختصرة، والاتنين بيعملوا نفس الحاجة.</li><li><code class="inl" dir="ltr">student1.Name = "Sara";</code> و<code class="inl" dir="ltr">student1.Age = 20;</code> بيحطوا بيانات الكائن الأول بالنقطة.</li><li><code class="inl" dir="ltr">student1.Display();</code> بيطبع <code class="inl" dir="ltr">Sara, 20</code>.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(student2.Name ?? "(Name is still null)");</code> بيمسك الكائن التاني اللي لسه محدش حط فيه بيانات.</li><li>حقل النص اللي متحددش بيفضل <code class="inl" dir="ltr">null</code>، فالتعبير <code class="inl" dir="ltr">??</code> بيطبع <code class="inl" dir="ltr">(Name is still null)</code>.</li><li>الخلاصة: <code class="inl" dir="ltr">new</code> بتنشئ الكائن، لكن البيانات مش بتتملأ لوحدها إلا لو فيه باني أو مهيئ بيملأها.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه اللي بيحمله متغير الكلاس؟ مرجع للكائن، مش الكائن نفسه.</li><li>لو السؤال عن <code class="inl" dir="ltr">??</code>: بتستخدم القيمة اللي على اليمين لو اللي على الشمال null.</li></ul></div>
+<h2 class="sec">12. مُهيِّئات الكائن</h2>
+<div class="sec-en">Object initializers</div><div class="sec-rule"></div>
+<div class="txt"><p>مهيئ الكائن بيحدد حقول أو خصائص مختارة وقت الإنشاء، فبيوفّر كتابة إسنادات كتير بعد <code class="inl" dir="ltr">new</code>.</p>
+<p>الباني بيتنفذ الأول، وبعدين إسنادات المهيئ بتحصل بعده.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: الباني يُنفَّذ قبل المُهيِّئ</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    public string Name;
+    public int Age;
+
+    public Student()
+    {
+        Console.WriteLine("constructor ran first");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student student = new()
+        {
+            Name = "Sara",
+            Age = 20
+        };
+
+        Console.WriteLine($"{student.Name}, {student.Age}");
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">constructor ran first
+Sara, 20</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li>الكلاس فيه باني بدون معاملات <code class="inl" dir="ltr">public Student()</code>، وجواه طباعة constructor ran first.</li><li><code class="inl wrap" dir="ltr">Student student = new() { Name = "Sara", Age = 20 };</code> بيستخدم مهيئ كائن مع الإنشاء.</li><li>الترتيب مهم: الباني بيتنفذ الأول، فبيطبع <code class="inl" dir="ltr">constructor ran first</code> قبل أي إسناد.</li><li>بعدين المهيئ بيحط Name بقيمة Sara وAge بقيمة 20.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine($"{student.Name}, {student.Age}");</code> بيطبع <code class="inl" dir="ltr">Sara, 20</code>.</li><li>فالناتج سطرين: الأول من الباني، والتاني بعد ما المهيئ ملأ الحقول.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: مين بيتنفذ الأول، الباني ولا المهيئ؟ الباني، وبعده إسنادات المهيئ.</li><li>لو السؤال عن الفايدة: تقليل كتابة الإسنادات بعد new، وكل القيم بتتحدد في مكان واحد.</li></ul></div>
+<h2 class="sec">13. البانيات</h2>
+<div class="sec-en">Constructors</div><div class="sec-rule"></div>
+<div class="txt"><p>الباني (constructor) عضو خاص بيتنادى لما الكائن بيتعمل. اسمه زي اسم الكلاس، ومفيش له نوع إرجاع.</p>
+<p>وظيفته إنه يحدد الحالة الابتدائية للكائن. والكلاس ممكن يكون فيه أكتر من باني بقوائم معاملات مختلفة (تحميل زائد).</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: باني يملأ الحقلين</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    public string Name;
+    public int Age;
+
+    public Student(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}, {Age}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new("Sara", 21);
+        s.Display();
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara, 21</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">public Student(string name, int age)</code> باني اسمه زي الكلاس، وبياخد معاملين، ومن غير نوع إرجاع.</li><li><code class="inl" dir="ltr">Name = name;</code> و<code class="inl" dir="ltr">Age = age;</code> بينقلوا الوسائط لحقول الكائن.</li><li><code class="inl" dir="ltr">Student s = new("Sara", 21);</code> النداء بيمرر القيمتين للباني وقت الإنشاء.</li><li><code class="inl" dir="ltr">s.Display();</code> بيطبع <code class="inl" dir="ltr">Sara, 21</code>، لأن الحقول اتملت من الباني.</li><li>من غير الباني ده، الحقول كانت هتفضل بقيمها الافتراضية، والنص كان هيبقى null.</li><li>لاحظ إن الباني مش بترجع قيمة، ومينفعش تكتب <code class="inl" dir="ltr">void</code> قبله.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: شروط الباني؟ اسمه زي الكلاس، ومفيش نوع إرجاع، وبيتنفذ مرة واحدة عند الإنشاء.</li><li>لو السؤال: هل ينفع باني يرجّع قيمة؟ لأ، ومينفعش تحط void قبله.</li></ul></div>
+<h2 class="sec">14. التحميل الزائد للبانيات</h2>
+<div class="sec-en">Constructor overloading</div><div class="sec-rule"></div>
+<div class="txt"><p>الكلاس ممكن يوفّر أكتر من طريقة لإنشاء الكائن. والمترجم بيختار الباني اللي قائمة معاملاته تطابق الوسائط.</p>
+<p>التحميل الزائد لازم يختلف في التوقيع، مش في أسماء المعاملات بس. و<code class="inl" dir="ltr">this(...)</code> بتنادي باني تاني في نفس الكلاس.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: ثلاثة بانيات وجسم حقيقي واحد</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    public string Name;
+    public int Age;
+
+    public Student() : this("Unknown", 18) { }
+    public Student(string name) : this(name, 18) { }
+
+    public Student(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}, {Age}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        new Student().Display();
+        new Student("Sara").Display();
+        new Student("Mona", 21).Display();
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Unknown, 18
+Sara, 18
+Mona, 21</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">public Student() : this("Unknown", 18) { }</code> باني بدون معاملات، بيحوّل الشغل للباني الكامل بقيم افتراضية.</li><li><code class="inl wrap" dir="ltr">public Student(string name) : this(name, 18) { }</code> باني بمعامل واحد، بيبعت الاسم مع السن الافتراضي 18.</li><li><code class="inl wrap" dir="ltr">public Student(string name, int age)</code> الباني الكامل، وهو الوحيد اللي بيحط القيم فعليًا في الحقول.</li><li><code class="inl" dir="ltr">new Student().Display();</code> بيطبع <code class="inl" dir="ltr">Unknown, 18</code>، لأن الباني الفاضي نادى الكامل بالقيم الافتراضية.</li><li><code class="inl wrap" dir="ltr">new Student("Sara").Display();</code> بيطبع <code class="inl" dir="ltr">Sara, 18</code>، و<code class="inl wrap" dir="ltr">new Student("Mona", 21).Display();</code> بيطبع <code class="inl" dir="ltr">Mona, 21</code>.</li><li>الفايدة: منطق التهيئة مكتوب مرة واحدة، والباقي بينادي عليه بـ <code class="inl" dir="ltr">this</code>، فمفيش تكرار.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: إيه معنى <code class="inl" dir="ltr">: this(...)</code>؟ نداء باني تاني في نفس الكلاس، عشان متكررش منطق التهيئة.</li><li>لو السؤال: إزاي المترجم يختار الباني؟ بمطابقة عدد وأنواع الوسائط مع قائمة المعاملات.</li></ul></div>
+<h2 class="sec">15. الخصائص والتغليف</h2>
+<div class="sec-en">Properties and encapsulation</div><div class="sec-rule"></div>
+<div class="txt"><p>الخاصية (property) بتوفّر وصول متحكم فيه للبيانات جوه الكلاس. و<code class="inl" dir="ltr">get</code> بترجع قيمة، و<code class="inl" dir="ltr">set</code> بتحط قيمة.</p>
+<p>الخصائص بتتشبه بالحقول في الاستخدام، لكن ممكن يكون جواها منطق.</p>
+<p>التغليف (encapsulation) بيحمي الحالة الداخلية للكائن وبيساعد على فرض القواعد. والخصائص التلقائية <code class="inl" dir="ltr">get; set;</code> بتختصر التعريف لما مفيش منطق.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: خصائص تلقائية</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    public string Name { get; set; }
+    public double GPA { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student student = new()
+        {
+            Name = "Sara",
+            GPA = 3.8
+        };
+
+        Console.WriteLine(student.Name);
+        Console.WriteLine(student.GPA);
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara
+3.8</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl wrap" dir="ltr">public string Name { get; set; }</code> خاصية تلقائية: المترجم بيعمل الحقل المخفي لوحده.</li><li><code class="inl wrap" dir="ltr">public double GPA { get; set; }</code> نفس الحكاية للنسبة.</li><li><code class="inl wrap" dir="ltr">Student student = new() { Name = "Sara", GPA = 3.8 };</code> المهيئ بيحط القيم عن طريق الـ set.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(student.Name);</code> بيقرا عن طريق الـ get، فطبع Sara.</li><li><code class="inl wrap" dir="ltr">Console.WriteLine(student.GPA);</code> طبع 3.8.</li><li>الفايدة: الشكل من بره زي الحقل، لكن الكلاس يقدر يضيف تحقق جوه set بعدين من غير ما يغيّر كود المستخدم.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: إيه فايدة الخاصية بدل حقل عام؟ تحكم في القراية والكتابة، وإمكانية إضافة تحقق من غير تغيير الكود اللي بيستخدمها.</li><li>لو السؤال عن <code class="inl" dir="ltr">get; set;</code>: خاصية تلقائية، والمترجم بيعمل الحقل الخفي.</li></ul></div>
+<h2 class="sec">16. التحقق من القيمة عبر الخاصية</h2>
+<div class="sec-en">Validation through a property</div><div class="sec-rule"></div>
+<div class="txt"><p>الخاصية بتقدر تفحص القيمة الجاية قبل ما تخزنها. والكلمة <code class="inl" dir="ltr">value</code> بتمثل القيمة اللي بتتحط.</p>
+<p>استخدم التحقق لما الكلاس لازم يحمي بياناته من قيم غير صحيحة، زي معدل تراكمي لازم يكون بين 0 و4.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: معدل صحيح ثم معدل غير صحيح</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    private double _gpa;
+
+    public double GPA
+    {
+        get =&gt; _gpa;
+        set
+        {
+            if (value &lt; 0 || value &gt; 4)
+                throw new ArgumentOutOfRangeException(nameof(value), "GPA must be 0-4.");
+            _gpa = value;
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new();
+        s.GPA = 3.8;
+        Console.WriteLine(s.GPA);
+
+        s.GPA = 7;
+        Console.WriteLine(s.GPA);
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">3.8
+Unhandled exception. System.ArgumentOutOfRangeException: GPA must be 0-4. (Parameter 'value')
+   at Student.set_GPA(Double value) in Program.cs:line 12
+   at Program.Main() in Program.cs:line 26</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">private double _gpa;</code> حقل خاص، مش متاح من بره الكلاس.</li><li><code class="inl wrap" dir="ltr">public double GPA { get =&gt; _gpa; set { ... } }</code> الخاصية بتقرا من الحقل، والـ set فيها منطق.</li><li><code class="inl wrap" dir="ltr">if (value &lt; 0 || value &gt; 4) throw new ArgumentOutOfRangeException(...);</code> بيرفض أي قيمة بره المدى قبل التخزين.</li><li><code class="inl" dir="ltr">s.GPA = 3.8;</code> قيمة صح، فاتخزنت، و<code class="inl" dir="ltr">Console.WriteLine(s.GPA);</code> طبع 3.8.</li><li><code class="inl" dir="ltr">s.GPA = 7;</code> قيمة بره المدى، فالاستثناء اترمي وطلع Unhandled exception مع رسالة GPA must be 0-4.</li><li>لأن محدش مسك الاستثناء، البرنامج وقف ومطبش القيمة التانية، وده بيوضح إن التحقق بيمنع الحالة الغلط من الأول.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال مضمون: ليه نستخدم خاصية مع تحقق؟ عشان نمنع قيمة غلط تدخل الحقل، ورسالة الخطأ توضح السبب.</li><li>لو السؤال عن <code class="inl" dir="ltr">value</code>: هي القيمة اللي جاية للـ set، وبتتفحص قبل ما تتحط في الحقل.</li></ul></div>
+<h2 class="sec">17. تجميع الأجزاء معاً</h2>
+<div class="sec-en">Putting the pieces together</div><div class="sec-rule"></div>
+<div class="txt"><p>الكلاس بيجمع بيانات وعمليات مرتبطة. والحقول الخاصة بتحفظ الحالة الداخلية، والباني بيحدد القيم الابتدائية، والخصائص العامة بتوفر وصول متحكم فيه، والدوال بتحدد اللي الكائن يقدر يعمله.</p></div>
+<div class="ex">
+<div class="h"><span class="n">مثال</span>مثال المحاضرة: صنف كامل</div>
+<div class="pair"><div class="col"><pre class="code">public class Student
+{
+    private double _gpa;
+
+    public string Name { get; set; }
+
+    public double GPA
+    {
+        get =&gt; _gpa;
+        set
+        {
+            if (value &lt; 0 || value &gt; 4)
+                throw new ArgumentOutOfRangeException(nameof(value), "GPA must be 0-4.");
+            _gpa = value;
+        }
+    }
+
+    public Student(string name, double gpa)
+    {
+        Name = name;
+        GPA = gpa;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}: {GPA}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new("Sara", 3.8);
+        s.Display();
+    }
+}</pre></div><div class="col"><div class="lab">الناتج في الطرفية</div><pre class="out">Sara: 3.8</pre></div></div>
+<div class="steps"><div class="st">شرح المثال خطوة بخطوة</div><ol><li><code class="inl" dir="ltr">private double _gpa;</code> الحالة الداخلية محفوظة في حقل خاص.</li><li><code class="inl wrap" dir="ltr">public string Name { get; set; }</code> خاصية تلقائية للاسم، و<code class="inl" dir="ltr">public double GPA</code> خاصية بتحقق.</li><li><code class="inl wrap" dir="ltr">public Student(string name, double gpa)</code> الباني بيستقبل القيم ويحطها، والـ set بتتحقق من المعدل.</li><li><code class="inl wrap" dir="ltr">Student s = new("Sara", 3.8);</code> إنشاء بباني، والقيمة 3.8 صح فاتخزنت.</li><li><code class="inl" dir="ltr">s.Display();</code> بتطبع Sara: 3.8، لأنها بتقرا من الخاصية اللي بترجع الحقل.</li><li>كل جزء ليه دور: الحقل بيحفظ، والباني يهيئ، والخاصية تتحكم، والدالة تعرض. وده الشكل اللي بيتكرر في الكود الحقيقي.</li></ol></div>
+</div>
+<div class="hint"><div class="ht">ممكن تيجي في الامتحان</div><ul><li>سؤال محتمل: رتّب الأدوار؟ حقل خاص للحالة، باني للتهيئة، خاصية للوصول المتحكم فيه، دالة للسلوك.</li><li>لو السؤال: لو حاولت تعمل كائن بمعدل 5، إيه اللي يحصل؟ الاستثناء يترمي من set، فالكائن ميتعملش بالحالة الغلط.</li></ul></div>
+<h2 class="sec">شكل الامتحان</h2><div class="sec-en">Exam shapes</div><div class="sec-rule"></div>
+<div class="txt"><p>التمارين دي على نفس نمط اللي في أوراق الكويز: توقّع الناتج، واكتشف الغلط، واقرا الكود.</p></div>
+<div class="exam">
+<div class="k">توقّع الناتج</div><div class="q">إيه اللي هيطلع من الاستدعاءات دي؟</div>
+<pre class="code">static void Show(int a, int b = 10)
+{
+    Console.WriteLine(a + b);
+}
+
+Show(5);
+Show(5, 2);</pre>
+<div class="a"><b>الإجابة:</b> الأول بيطبع <code class="inl" dir="ltr">15</code>، لأن b خد القيمة الافتراضية 10. والتاني بيطبع <code class="inl" dir="ltr">7</code>، لأن b خد القيمة اللي اتمررت 2.</div></div>
+<div class="exam">
+<div class="k">اكتشف الغلط</div><div class="q">ليه الكود ده مش بيترجم؟</div>
+<pre class="code">static void Add(int x)
+{
+    x = x + 1;
+}
+
+int a = 5;
+Add(a);
+Console.WriteLine(a);</pre>
+<div class="a"><b>الإجابة:</b> الكود بيترجم، لكنه بيطبع <code class="inl" dir="ltr">5</code> مش <code class="inl" dir="ltr">6</code>، لأن التمرير الافتراضي بالقيمة، فالدالة عدّلت نسخة. لو عايز a يتغير لازم <code class="inl" dir="ltr">ref</code> في التعريف والنداء.</div></div>
+<div class="exam">
+<div class="k">قراءة كود</div><div class="q">إيه الفرق بين الحقل الساكن وحقل النسخة في المثال ده؟</div>
+<pre class="code">public static decimal Rate;
+public decimal Balance;</pre>
+<div class="a"><b>الإجابة:</b> <code class="inl" dir="ltr">Rate</code> واحد مشترك للكلاس كله وبيتوصله باسم النوع زي <code class="inl" dir="ltr">BankAccount.Rate</code>، لكن <code class="inl" dir="ltr">Balance</code> لكل كائن نسخته وبيتوصله باسم الكائن.</div></div>
+<h2 class="sec">تمارين للطلبة</h2><div class="sec-en">Practice</div><div class="sec-rule"></div>
+<div class="prac"><div class="q">1. اكتب دالة بترجع أكبر رقم من تلات أرقام.</div>
+</div>
+<div class="prac"><div class="q">2. إيه ناتج الكود ده؟ وليه؟</div>
+<pre class="code">static int Sum(params int[] n)
+{
+    int t = 0;
+    foreach (int x in n) t += x;
+    return t;
+}
+
+Console.WriteLine(Sum(1, 2, 3));</pre>
+</div>
+<div class="prac"><div class="q">3. اعمل كلاس Book فيه عنوان وسعر، وباني بياخد القيمتين، وخاصية للسعر بترفض أي قيمة سالبة.</div>
+</div>
+<div class="prac"><div class="q">4. إيه اللي بيحصل لما تعمل كائن بمهيئ كائن وكلاس فيه باني بيطبع رسالة؟ وليه؟</div>
+</div>
+<div class="ansbox"><div class="at">الإجابات</div><ol><li><code class="inl wrap" dir="ltr">static int Max(int a, int b, int c) { int m = a; if (b &gt; m) m = b; if (c &gt; m) m = c; return m; }</code>، أو باستخدام <code class="inl" dir="ltr">Math.Max</code> مرتين.</li><li>بيطبع <code class="inl" dir="ltr">6</code>. الـ <code class="inl" dir="ltr">params</code> بتخلي القيم التلاتة توصل كمصفوفة، والحلقة بتجمعهم، فالمجموع 6.</li><li><code class="inl wrap" dir="ltr">public class Book { public string Title { get; set; } private decimal _price; public decimal Price { get =&gt; _price; set { if (value &lt; 0) throw new ArgumentOutOfRangeException(nameof(value)); _price = value; } } public Book(string title, decimal price) { Title = title; Price = price; } }</code></li><li>الباني بيتنفذ الأول وبيطبع رسالته، وبعدين إسنادات المهيئ بتحصل. فلو المهيئ بيحط قيمة غلط في خاصية فيها تحقق، الاستثناء بيترمي من الـ set بعد ما الباني خلص.</li></ol></div>
+<footer>كل مثال هنا من ملف المحاضرة نفسه، والناتج تحته ناتج تشغيله الحقيقي.</footer>
+</div></body></html>
